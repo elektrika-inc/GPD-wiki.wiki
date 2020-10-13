@@ -1,0 +1,1338 @@
+
+## Configuration and Deployment {#configuration-and-deployment}
+
+
+### Single-User Usage {#single-user-usage}
+
+The user can simply unzip the GPD distribution ZIP and run `GPD.exe`. In the program's default configuration, GPD stores data and preferences in the user's Application Data (aka `AppData`) folder.
+
+
+#### Portable Mode {#portable-mode}
+
+GPD can also run in "portable mode", in which it stores its data and configuration in a subdirectory of the GPD program folder. In this way, both the program and data can be moved or copied simply by moving or copying the GPD folder, for instance when keeping GPD on a memory stick.
+
+To enable portable mode, edit the `portable-mode.txt` file in the program folder, and change the last line so that it reads `portable-mode = true`. When you run GPD, it will read the file and start in portable mode.
+
+Note that data saved when running GPD in portable mode will not be available when running GPD in normal mode, and vice-versa—therefore, consider which method you prefer before running the program the first time and stick with it.
+
+
+### Multiple-User Deployment {#multiple-user-deployment}
+
+To install GPD on a shared drive and have it be made available to multiple users, whether by file sharing or terminal services, the administrator should perform a few preliminary steps:
+
+
+
+1. Unzip the GPD distribution into a shared drive. The administrator should have write permission to this location when he runs GPD for the first time; if necessary, right-click `GPD.exe` and "Run as administrator" in step 2 below.
+2. Run `GPD.exe`, enter the appropriate license information, and configure the program by adjusting preferences and templates.
+3. From the Preferences windows, select the `File` Menu→`Export Preferences` command, and save the resulting ZIP file as `initial-prefs.zip` in the `config` subfolder of the GPD program directory (in the same folder as `gpd.config`). By doing that, when a user runs GPD for the first time, his personal preferences and templates will take the value of those just exported.
+4. If necessary, edit `gpd.config` to adjust users' configuration and data directories. By default, both configuration and treatment data are stored in various folders under `${appdata}/GPD` (where `${appdata}` represents the value of the user's `APPDATA` environment variable). If the administrator would prefer that each user store data somewhere else, he can edit the appropriate lines in `gpd.config`. \
+	Any environment variable can be used in the paths by enclosing it in curly brackets `${}`. For instance, you can store each user’s preferences in a separate directory on a shared drive by using a path like: \
+ \
+	`user-prefs = W:/GPD_Data/${USERNAME}/user/user.prefs \
+ \
+`and GPD will expand `${USERNAME}` into the value of the` %USERNAME%` Windows environment variable.
+5. Edit `database.config` and `gui-config.xml` to make any changes desired for your environment (more info on these files given in the following sections).
+6. If you have configured GPD such that all users share a single database, you can allow users to quickly filter the patient list to see other users' patients by setting `allow-quick-user-patient-switching  = true` in `gpd.config`.
+7. Make the GPD program folder available to users, read-only if desired.
+
+If you've upgraded through a number of GPD versions, your `gpd.config` file may not have all the latest properties or comments; however, in the `reference` subdirectory of your `config` directory, you'll find the latest revisions of all the default configuration files.
+
+
+### Updating {#updating}
+
+The ZIP distribution may be unpacked directly over an existing installation directory—no configuration information will be lost.
+
+Alternatively, you can update GPD in-place by viewing the About dialog (`Help` Menu→`About`…) and clicking `Check for Update`. If an update is found, you can choose to download and install it automatically.
+
+If you don’t have write access to the GPD directory, you can request that the updater run with Administrator privileges by checking the “Run updater with elevated privileges (UAC)” in the Preferences→General tab.
+
+
+### SQL Database Configuration {#sql-database-configuration}
+
+`database.config`, and the various files referenced from it, allow you to integrate GPD into your own SQL database system, if desired. In its default configuration, GPD will store textual and numeric information in its own local database, and binary data—files associated with patients or treatments, or data collected from devices—in the filesystem (as configured by the `files-dir` property in `gpd.config`). By setting 
+
+
+```
+store-contents = true
+```
+
+
+in `database.config`, GPD will also store the contents of all binary files in the SQL DB, and use the filesystem only as a cache[^1]. This is most useful if, rather than using GPD's default embedded DB, you configure GPD to interface with an existing DB server. As for how to do that...read on.
+
+Update: from version 5.5.6 onward, GPD has built-in support for MS SQL Server. See the comments in `database.config` for information on how to configure GPD to use SQL Server.
+
+In the `dbconf` subdirectory of the GPD program folder, you'll find two main points of entry: the first is in the `sql` directory: these are the scripts that create the DB schema, define SQL stored procedures, and check that everything is in place each time the program is run. When GPD initializes its database connection, it will execute the script indicated by the `check-db-setup-script` property in `database.config`. That script in turn references the others that you find in the same folder.
+
+The second point of entry is the `hsqldb-mybatis-gpd.properties` and `hsqldb-mybatis-gpd-config.xml` files in the `dbconf\resources\com\elektrika\gpd \mybatis` folder (and referenced by the `mybatis-properties-resource` and `mybatis-config-resource` settings in database.config). The former specifies the JDBC driver, connection URL, username, and password that will be used to make database connections, and the second configures the lightweight ORM (MyBatis) that GPD uses to interface with an SQL DB. 
+
+The SQL database that is shipped with GPD is HSQLDB, and the dialect of SQL used to write the default SQL scripts and mapper statements is very close to standard ANSI SQL.
+
+And so, to adapt GPD to use your particular SQL DB:
+
+
+
+1. Put the `.jar` containing a JDBC driver for your SQL database into the `lib` directory of the GPD program folder[^2].
+
+
+2. Make a new directory in `sql` directory, next to the `hsqldb` folder (let's call it `MSSQL` for the purpose of this example), and copy all the `.sql` files from `hsqldb` into `MSSQL`. You will not need to modify any of the programming commands (i.e. those that start with a `*` or `\`), but only the SQL statements themselves.
+3. Change `database.config` to point to your new script: \
+	`check-db-setup-script = dbconf/MSSQL/check-db-setup.sql`
+4. Make copies of the ._xml_ and ._properties_ files in `dbconf\resources\com\elektrika\gpd\mybatis` and give them appropriate names. For instance, \
+ \
+`  hsqldb-gpd-mapper.xml          →  MSSQL-gpd-mapper.xml \
+  hsqldb-utility-mapper.xml      →  MSSQL-utility-mapper.xml \
+  hsqldb-mybatis-gpd.properties  →  MSSQL-gpd.properties \
+  hsqldb-mybatis-gpd-config.xml  →  MSSQL-gpd-config.xml \
+ \
+`It's important to use new names for your modifications so that the files are not overwritten when GPD is updated to a new version. (And we're leaving them in the same directory so that we don't need to change the "namespace" settings of the mappers).
+5. Adjust three lines in `MSSQL-gpd-config.xml` to refer to the other files you created (the first is a `&lt;properties/>` element near the top of the file, and the other two are in `&lt;mapper/>` elements near the bottom).
+6. Edit the JDBC properties in `MSSQL-gpd.properties` to match the database and authentication parameters you want GPD to use. You probably will use a literal connection string as the `urltemplate` property, so no need to worry about the `${database-dir}` and `${dbname}` variables.
+7. Edit the SQL code in `MSSQL-gpd-mapper.xml` and `MSSQL-utility-mapper.xml` to conform to the dialect used in your SQL system.
+8. Change `database.config` to point to your new configuration: \
+` mybatis-config-resource = com/elektrika/gpd/mybatis/MSSQL-gpd-config.xml`
+
+
+#### Commentary on GPD's SQL Code {#commentary-on-gpd's-sql-code}
+
+Most of the SQL used in GPD—both in the setup `.sql` scripts and the mapper XML files—is quite simple. The fragments enclosed in `#{}` are just variable substitutions that will be filled in at runtime, and can be left as-is, unless you need to fundamentally change the database schema. The only areas in the SQL code that may cause some difficulty are the stored procedures found in `define-routines.sql` and the `MERGE` statements in `hsqldb-gpd-mapper.xml` relating to storing file contents.
+
+The routines are written in ISO standard [SQL/PSM](https://en.wikipedia.org/wiki/SQL/PSM), but most databases do not support the standard directly, instead using their own individual dialect, like Oracle's PL/SQL or MS SQL Server's T-SQL. Most of the procedures should be straightforward to translate, though do take note of the various `GET_PATIENT` and `GET_TREATMENT` procedures, which use database cursors to return multiple result sets.
+
+In case your database doesn't support `MERGE`, there are two example procedures given at the end of `define-routines.sql` that show how the `MERGE` mappings could be implemented as stored procedures.
+
+If you would like to integrate support for a new database into GPD, contact me at [GPD@elektrika-inc.com](mailto:GPD@elektrika-inc.com) and we can collaborate to make it work.
+
+
+### Customizing the UI {#customizing-the-ui}
+
+In gpd.config, the property `gui-config` indicates an XML file, by default `gui-config.xml` that allows you to customize certain aspects of the user interface—currently, the button bars on both the patient and treatment list screens.
+
+The default configuration XML is given below, along with the two resulting button bars for the treatment list and patient list, respectively. The `&lt;label>` element is optional, and each `&lt;button-bar>` can have as many `&lt;button>` elements as you would like, though the screen size of the window imposes a practical limit. The `text` attribute of each `&lt;button>` specifies what text appears on the button, and the `action` attribute corresponds to the menu item whose action you want the button to perform. The `action` can be upper- or lowercase, and you can leave out the ellipses "..." for menu items (like `Patient Files...` in the Patient menu) that have them.
+
+Making a custom button bar is useful for putting commonly used commands directly in front of the user, and can also provide for using your own clearer terminology for certain actions—for instance, you could create a button named "Transmit to Server" that would invoke the "`SEND TREATMENT VIA MLLP`" action.
+
+Default `gui-config.xml`:
+
+
+```
+<GPD>
+  <treatment-list>
+    <button-bar>
+      <label text="TREATMENT:" />
+      <button text="COLLECT NEW" action="COLLECT NEW TREATMENT" />
+      <button text="View Graph" action="VIEW GRAPH" />
+      <button text="Delete" action="DELETE TREATMENT" />
+      <button text="Change Date" action="CHANGE DATE" />
+      <button text="Files" action="ASSOCIATED FILES" />
+      <button text="Compare" action="COMPARE TREATMENTS" />
+    </button-bar>
+  </treatment-list>
+  <patient-list>
+    <button-bar>
+      <label text="PATIENT:" />
+      <button text="New" action="NEW PATIENT" />
+      <button text="Delete" action="DELETE PATIENT" />
+      <button text="View Treatments" action="VIEW TREATMENTS" />
+      <button text="Collect New Treatment" action="COLLECT NEW TREATMENT" />
+      <button text="Files" action="PATIENT FILES" />
+    </button-bar>
+  </patient-list>
+</GPD>
+```
+
+
+Resulting button bars:
+
+
+    
+
+<p id="gdcalert10" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert11">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image7.png "image_tooltip")
+
+
+
+    
+
+<p id="gdcalert11" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert12">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image8.png "image_tooltip")
+
+
+
+
+
+## Database Fields {#database-fields}
+
+
+### Overview of Fields {#overview-of-fields}
+
+All electronic record systems use the concept of _fields_ to organize information. For instance, in a typical patient database, each person has a "Name", "ID #", "Date of Birth", etc. Most systems have a fixed set of standard fields along with a few blank spaces that can be used as custom fields.
+
+GPD takes a flexible approach where users can define whatever fields they need for patient and treatment records just by typing information using a certain convention. For instance, to add a standard ID field to a patient's information, you just write "`PATIENT ID: 123456`"; or to add something more obscure, you could use "`Favorite Color: Maroon`". If multiple patients (or treatments) use the same field names, then you can analyze and export data using those fields as though they were built-in.
+
+
+### Field Parsing {#field-parsing}
+
+What constitutes a treatment or patient field are not predetermined, but rather collected from the textual content in the patient/treatment info text areas based on a convention: any line that starts with a letter and doesn't have two consecutive whitespace characters before the first colon, is considered a field, holding data from that line and all subsequent _field-value_ lines.
+
+A _field-value_ line begins with one or more whitespace characters, and contains at least one non-whitespace character. Thus, a field's value ends when either a blank line or a new field is encountered.
+
+An few examples of valid fields:
+
+
+```
+Age: 43
+
+Frequency: 60 Hz
+Frequency:
+  60 Hz
+
+Anesthesia: Lorazepam
+            Thiopental
+            Lidocaine
+
+Reason For Study: 
+  > Referral by PCP
+  > Emotional Indicators
+```
+
+
+In this example, both "`ANESTHESIA`" and "`REASON FOR STUDY`" will have values composed of multiple lines.
+
+And a few examples that are _not _fields:
+
+<code>Age of Patient - 43       <em>(no colon)</em></code>
+
+<code>IIE  Frequency: 67 Hz     <em>(two spaces between IIE and Frequency)</em></code>
+
+<code>  Patient ID:  45         <em>(line starts with a space)</em></code>
+
+<code># of Visits: 4            <em>(line does not begin with a letter)</em></code>
+
+Field names are case insensitive, so `FREQUENCY` and `FreQueNCy` are considered the same name.
+
+In addition to all the fields derived from collected treatment data (i.e. `% Energy Set`, `Base Heart Rate`, etc.) you can define any custom fields you would like using the above convention, and these will be available for analysis in the Chart and Graph, in HL7 templates, and so forth. A common usage is to define custom fields in Patient Info—`Patient ID`, etc.—that required for interoperability with an installation's health records system.
+
+
+
+
+## **Patient and Treatment Templates** {#patient-and-treatment-templates}
+
+There are certain fields that you may need to insert into the info areas for multiple patients or treatments, such as `Patient ID`, `Sex`, treatment `Anesthesia`, etc. Rather than enter the information manually each time, you can use GPD's flexible _template_ mechanism to define a common set of fields that can be inserted efficiently when you're editing patient or treatment info.
+
+
+### Template File Format {#template-file-format}
+
+Patients and Treatments each has its own template file. These can be viewed or edited on the `Templates `tab of the Preferences screen.
+
+The template files are formatted in the [standard field syntax](#field-parsing), with a few additional properties. We'll start with an example patient template, and then explain each property.
+
+
+```
+    Patient ID:
+    Age:
+    Sex: M|F|O|Unspecified
+    Footer: Proprietary Information of Healthy Medical Center
+            Do not distribute without consent.
+```
+
+
+in this patient template, there are two bits of special functionality. In the value for the `Sex` field, there are multiple choices separated by a vertical bar "`|`". When you insert this field (as will be explained below), you'll be prompted to select one of the choices. The `Footer` field is handled specially: if it is inserted, the value of the field—here two lines of text (note that any lines after the first have to be indented)—will be placed at the bottom of the info area, after any information already in it.
+
+Here is an example treatment template:
+
+
+```
+    Electrode Placement: Bifrontal|Unilateral (R)|Unilateral (L)
+    Patient: ${PATIENT ID:}
+    Anesthesia: ${PREVIOUS.ANESTHESIA:(none)}
+```
+
+
+There are a few additional points to note here. First, you see _variable_ syntax: the name of a different field enclosed in `${ }` with a default value given after the colon, i.e. `${VARIABLE:&lt;default value>}`. When you insert a template field, that variable will be replaced by the value of the referenced field, or the default value if the field doesn't exist. In this case, if you insert the Patient field into a treatment text area, `${PATIENT ID:}` will be replaced by the Patient ID of the Patient that the treatment belongs to (in Treatment templates, you can refer to fields of the owning Patient), or else a blank (you will be prompted to enter a value). If the name of a variable begins with `PREVIOUS.` (note the period), then the value will be taken from the previous treatment or patient. In this case, `${PREVIOUS.ANESTHESIA:(none)}` will be replaced by the Anesthesia value from the last treatment, or `(none)` if no previous anesthesia is available. If you reference a `${VARIABLE}` and don't provide a default, then if that variable isn't found a blank will be used as the default.
+
+It is generally a good idea to keep the field names in the Patient and Treatment templates distinct from each other, so that there's no confusion about the source of a field's value.
+
+
+### Additional Variables {#additional-variables}
+
+
+```
+PATIENT COUNTER
+```
+
+
+
+    A number that is unique to every patient in the database, and can be accessed in Patient templates. For instance,
+
+
+    `Unique Patient ID: Patient_${PATIENT COUNTER} \
+`will expand to `Patient_4`, `Patient_22`, etc.
+
+
+```
+PATIENT NAME
+```
+
+
+
+    In both Patient and Treatment templates, this is set to the patient's name. 
+
+
+```
+TREATMENT COUNTER
+```
+
+
+
+    A number that is unique to every treatment in the database, and can be accessed in Treatment templates. Its usage is parallel to `PATIENT COUNTER` above. 
+
+
+```
+TREATMENT DATE
+```
+
+
+
+    In Treatment templates, set  to the treatment's date/time.
+
+
+```
+PATIENT TREATMENT NO
+```
+
+
+
+    In Treatment templates, this indicates the position of the current treatment among the patient's treatment list. That is, the oldest treatment has a `PATIENT TREATMENT NO` of 1, the second-oldest treatment is 2, etc.
+
+
+### Inserting Template Fields {#inserting-template-fields}
+
+There are three commands for using template fields while editing patient or treatment info that can be accessed from the `Template` menu, or with keyboard shortcuts.
+
+	
+
+<p id="gdcalert12" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image9.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert13">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image9.png "image_tooltip")
+
+
+
+
+**Insert Template Field** (`Ctrl+T`)
+
+
+    A dialog of all the fields not in the current info area will appear. Select a field and hit enter or click the Insert button, and you'll be prompted for a value if necessary. Note that even for multiple-choice values, you can type a value not in the list, to insert it.
+
+**Complete Current Field** (`Ctrl+L`)
+
+
+    If your cursor is on a line that has a field name but no value, then the value will be inserted from the template, prompting you if necessary.
+
+**Insert Missing Fields** (`Ctrl+M`)
+
+
+    Any template fields not in the current info area will be appended, prompting you for values if necessary. This is a good command to set up a new patient or treatment with all your required fields.
+
+
+### Template Settings {#template-settings}
+
+The settings for patient and treatment templates are found in the `Templates` tab of the program [Preferences](#preferences) screen.
+
+
+
+<p id="gdcalert13" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image10.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert14">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image10.png "image_tooltip")
+
+
+Here you can edit the templates for patients, treatments, and patient summary reports, as well as set the following options:
+
+**Insert Missing Template Fields in new Treatments and Patients**
+
+
+    When you create a new patient or collect a new treatment, the program will automatically insert any missing fields from the respective template.
+
+**Prompt for value when inserting blank template fields**
+
+
+    If your template contains a line that is a blank field name, for example
+
+
+```
+        Patient ID:
+```
+
+
+
+    then GPD will pop up a dialog prompting you to enter a value for that field.
+
+By selecting the above two options, you can automatically populate a new patient or treatment with a standard set of data.
+
+
+
+
+## Analysis {#analysis}
+
+From the `Analysis` menu of the Treatment List you can access the `Treatments Chart` and `Treatments Graph`. The operation of these two choices is similar (except for the way the data is presented).
+
+First you select the treatments you want to include in your analysis. 
+
+	
+
+<p id="gdcalert14" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image11.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert15">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image11.png "image_tooltip")
+
+
+By default, all are selected, but you can `Ctrl`-click and `Shift`-click with the mouse to select or deselect individual treatments or a range of treatments. At that point, you will see the Choose Treatment Fields Dialog (shown on the next page):
+
+
+
+<p id="gdcalert15" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image12.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert16">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image12.png "image_tooltip")
+
+
+The Available Treatment Fields are gathered automatically from the textual info of the selected treatments (see [Database Fields](#database-fields) for more details). You can use the `→` button to add selected fields to the list on the right, which is what will be shown in the chart/graph. The buttons on the far right—`↑`, `↓`, and `X`—move the selected field(s) up, down, or remove them, respectively.
+
+You can `Make` the current selected fields `Default` so that they'll be automatically loaded when you open this screen, you can `Load` the <code>Default<strong> </strong></code>field configuration, or you can manage named configurations by clicking <code>Save/Load Fields Configuration</code>. 
+
+Here you have a list of your saved configurations (`DEFAULT` is a special name used for the default configuration, and `PRINT` for the Printable Treatment Chart), and below it, a text field where you can type a new configuration name to save.
+
+Back to the Choose Treatment Fields screen—
+
+Once you click `Proceed`, the chart or graph will appear.
+
+
+### Treatments Chart {#treatments-chart}
+
+
+
+<p id="gdcalert16" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image13.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert17">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image13.png "image_tooltip")
+
+
+The chart is _sortable_ (by clicking on the column headers), _re-arrangeable_ (drag a column header with the mouse), and you can `Export` the table of data to CSV (comma-separated value) format to further analyze in Excel or another statistical package.
+
+Clicking `Configure Columns` will close the chart and show the `Treatment Selection` and `Field Selection` dialogs again.
+
+The `Edit Treatment Info` button lets you edit the selected treatment info. If you modify a field shown in the chart, the chart will be updated. 
+
+The `Edit Patient Info` button lets you edit the patient info without leaving the screen.
+
+`Print Table` allows you to print the table. If you have a PDF printer installed, such as Adobe Acrobat or Foxit, you can save the printed chart to a PDF file.
+
+On the `Analysis` menu of the Treatments List, there is also a ` \
+Default Treatments Chart` item: once you set a default configuration in the `Choose Treatment Fields` dialog, you can quickly call up the default chart using this menu item.
+
+The `Printable Treatments Chart` menu item is similar, except that it will load a field configuration named `PRINT` before displaying the table. 
+
+
+
+
+### Treatments Graph {#treatments-graph}
+
+
+
+<p id="gdcalert17" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image14.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert18">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image14.png "image_tooltip")
+
+
+The graph shows a plot of selected treatment fields across dates (oldest treatments at the left, newest on the right). For each treatment field you selected previously, an axis will be shown, specifying the unit of that field's values, if any. You can hover the mouse over a data point to see its precise value.
+
+A button allows you to `Export Graph to PNG`, so that it can be included elsewhere.
+
+Clicking `Configure Graph Fields` will close the graph and show the` \
+Treatment Selection` and `Field Selection` dialogs again.
+
+
+
+
+### Preferences for Treatment Chart and Graph {#preferences-for-treatment-chart-and-graph}
+
+The `Treatment List/Chart` tab in Preferences allows certain configuration of the Analysis functions.
+
+
+
+<p id="gdcalert18" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image15.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert19">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image15.png "image_tooltip")
+
+
+**Treatment Window Title**
+
+
+    By using the [variable syntax](#bookmark=id.9maceua7sk04) from templates, you can customize the title text of the Treatment Window.
+
+**Chart Font Size & Cell Alignment**
+
+
+    Control how the values shown in the Treatments Chart are displayed.
+
+**Include All Patient Info in Treatments Chart Printout**
+
+
+    If checked, when you print the chart the entire patient info text will be included on the first page, rather than just the text shown in the window title.
+
+**Remove units from values in chart and exported CSV files**
+
+
+    If checked, the values of a fields that have a unit (ex. "`10 µV²`") will be modified to strip off the unit, so that only `10` is displayed. This applies both to the on-screen chart and CSV exports.
+
+**Fit Treatments Chart width to page**
+
+
+    If checked, chart columns will be resized to make the entire chart fit on the page, rather than spanning multiple pages horizontally.
+
+**Show all treatment fields for Analysis**
+
+
+    If checked, then even if a field appears in only one treatment, it will be shown in the Choose Treatment Fields dialog when configuring an analysis window. If unchecked, only fields that appear two or more times will be shown.
+
+**Show default chart when patient is selected**
+
+
+    If checked, when you double-click a patient in the Patient List, instead of going to the Treatment List, you will be taken directly to the default chart.
+
+
+
+
+## Exporting and Printing Treatment Reports {#exporting-and-printing-treatment-reports}
+
+GPD can export—individually, in batch, and automatically—PDF versions of the treatment printout, including the graph and the summary. It can also export treatment info (structured by the fields used) as a CSV file that you can import into Excel or other spreadsheets. Finally, graph traces can be exported in EDF format for further analysis.
+
+The commands for manually exporting one or more treatments are found in the `File→Export` submenu in the Treatment List window.
+
+The format of exported PDF treatment reports can be customized extensively using the options found on the `Export/Printing` tab in Preferences.
+
+
+
+<p id="gdcalert19" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image16.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert20">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image16.png "image_tooltip")
+
+
+**Paper Size and Margin, PDF Font Size**
+
+
+    Determines the page format and text size of the generated PDF.
+
+**Text Rendering**
+
+
+    If set to `ASCII`, the text that appears in the PDF will be restricted to the ASCII character set. This may allow external programs to automatically process the summary information in the report. If set to `Vector`, the text will be rendered as vector shapes, allowing for a full range of Unicode characters and fonts, but not recognizable as text by most PDF processing software.
+
+**Save Treatment Report PDF after collection**
+
+
+    If checked, a PDF report will be generated and saved automatically after a treatment is collected in the Monitoring screen. Use the `Choose Dir` button to select the directory where these PDF files will be saved.
+
+**Save Text Summary Along with PDF**
+
+
+    If checked, when a PDF report is automatically generated, a text version of the summary will be saved alongside the PDF. This text version makes processing of the report easier with certain EMR software.
+
+**Print chart/report after collection**
+
+
+    If checked, after each treatment collection, the treatment chart and/or report will be printed, respectively.
+
+**Edit PDF Header Text**
+
+
+    By default at the top of generated PDFs is a simple summary line containing the patient's name. You can add a custom header that has access to the fields of the treatment, using the same <code>[${VARIABLE} syntax](#bookmark=id.9maceua7sk04)</code> as patient and treatment templates. For example,
+
+
+```
+        Report for ${PATIENT NAME}, ID: ${PATIENT ID}
+        Treatment collection date: ${TREATMENT DATE}
+```
+
+
+**Custom PDF Treatment Summary / Edit Summary Template**
+
+
+    Instead of the treatment summary as sent by the Thymatron, generated PDFs may have a custom summary. The summary template has access to the field values of the treatment info. An example:
+
+
+```
+    Thymatron System IV S/N: ${Thymatron System IV S/N}
+    Treatment Date: ${TREATMENT DATE}
+    Program Selected: ${Program Selected}
+    % Energy Set:                              ${% Energy Set}
+    Charge Delivered:                          ${Charge Delivered}
+    Current:                                   ${Current}
+    Stimulus Duration:                         ${Stimulus Duration}
+    Frequency:                                 ${Frequency}
+    Pulse Width:                               ${Pulse Width}
+    Static Impedance:                          ${Static Impedance}
+    Dynamic Impedance:                         ${Dynamic Impedance}
+    EEG Endpoint:                              ${EEG Endpoint}
+    EMG Endpoint:                              ${EMG Endpoint}
+    Base Heart Rate:                           ${Base Heart Rate}
+    Peak Heart Rate:                           ${Peak Heart Rate}
+    Average Seizure Energy Index:              ${Average Seizure Energy Index}
+    Postictal Suppression Index:               ${Postictal Suppression Index}
+    Maximum Sustained Power:                   ${Maximum Sustained Power}
+    Maximum Sustained Coherence:               ${Maximum Sustained Coherence}
+    Early Ictal Amplitude:                     ${Early Ictal Amplitude}
+    Midictal Amplitude:                        ${Midictal Amplitude}
+    Post-Ictal Amplitude:                      ${Post-Ictal Amplitude}
+```
+
+
+**Align summary fields to units**
+
+
+    If a custom summary is used as above, then for values that have units, for instance a  \
+`${Peak Heart Rate}` of `111 b/m` or `${Charge Delivered}` of `358.9 mC`, the values will be aligned so that the units line up. In this case, these two lines would appear as so:
+
+
+```
+    Charge Delivered:                          358.9 mC
+    Peak Heart Rate:                             111 b/m
+```
+
+
+**PDF Graph Scale (%) / Page break before PDF graph**
+
+
+    You can set the size of the graphs in the PDF, as well as add a page break between the summary and graphs.
+
+**Prefer GPDT graphs when exporting to PDF**
+
+
+    If on the `Monitoring/Collection` screen you save the monitoring data (either manually using the menu item `Collection→Save Monitoring Data Now` or automatically if `Autosave Monitoring Data` is checked), then along with the `DAT` file sent by the Thymatron, the treatment will have a` GPDT`-format monitoring data file associated with it. The `GPDT` file contains all data since collection was started, rather than just post-treatment as with the `DAT`.
+
+
+    When exporting to PDF, you can use either both the `DAT` and the `GPDT` files to generate graphs, or only the `GPDT` file. Check this option to use only the `GPDT`.
+
+
+
+
+## HL7 Functionality {#hl7-functionality}
+
+GPD provides two aspects of HL7 integration:
+
+
+
+1. Retrieval of patient information by querying the EMR for a given Patient ID.
+2. Generation of an HL7 message either containing (via Base64 encoding) or referencing the path of a  treatment-report PDF.
+
+The formats of the query and treatment-report messages, and the interpretation of the reponse to the patient query, are all configured via templates, which are described below.
+
+
+### Preferences {#preferences}
+
+The HL7 tab in program preferences controls GPD’s interface with an EMR system:
+
+
+
+<p id="gdcalert20" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image17.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert21">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image17.png "image_tooltip")
+
+
+**IP Address & Port**
+
+
+    The network address of the server with which GPD will exchange MLLP-framed HL7 messages.
+
+**Advanced Socket Options**
+
+
+    **Network Timeout**
+
+
+    When GPD is waiting to receive or send data over the network, it will wait the specified number of seconds before aborting.
+
+
+    **Half-Close socket when sending query**
+
+
+    When issuing a query, GPD will re-use the same socket connection to receive the server's reply. A TCP/IP socket can be put into a half-closed state, which may be required by some servers to recognize that the query message has finished sending. Generally you should not enable this option.
+
+
+    **Close socket after MLLP reply**
+
+
+    If this box is checked, when reading a query response from the server, GPD will stop reading from and close the socket after it encounters the first MLLP end marker `&lt;0x1C>`. If unchecked, GPD will continue to receive data until the server closes the socket. This option generally should be enabled.
+
+**Drop Folder**
+
+
+    Filesystem folder to save HL7 messages. `Choose…` to select a folder.
+
+**Use HL7 query to retrieve new patient info**
+
+
+    Check to enable retrieval of patient info via an HL7 query. If checked, when you add a new patient, you will be able to choose between using an HL7 query and entering the name and ID manually.
+
+**Generate HL7 message after treatment**
+
+
+    Automatically generate an HL7 message after treatment data is collected.
+
+**Save message to drop folder**
+
+
+    Save the generated HL7 message to the chosen drop folder.
+
+**Send message via MLLP**
+
+
+    Send the generated message to the specified server via MLLP.
+
+**Edit Query/Patient/Treatment Message Templates**
+
+
+    Edit the respective template in a text-editor window.
+
+
+### Templates {#templates}
+
+
+#### Patient Query Template {#patient-query-template}
+
+The query template specifies the contents of the HL7 message that will be sent to the server to retrieve patient information when adding a new patient.
+
+Here is an example of one such template:
+
+
+```
+    # PROMPT PATIENT ID <- Query Patient ID:
+    # SET COUNTRY CODE = AU
+
+    MSH.3: BOS
+MSH.4: EF
+MSH.5: IPM
+MSH.6: ISOFT
+MSH.7: ${MESSAGE TIMESTAMP}
+MSH.9.1: QRY
+MSH.9.2: A19
+MSH.10: BOS*${UNIQUE ID}
+MSH.11: P
+MSH.12: 2.3.1
+MSH.17: ${COUNTRY CODE}
+MSH.18: ASCII
+MSH.19.1: ENG
+MSH.19.2.1: English
+MSH.19.2.2: r
+QRD.1: ${MESSAGE TIMESTAMP}
+QRD.2: R
+QRD.3: I
+QRD.4: BOS
+QRD.7.1: 1
+QRD.7.2: RD
+QRD.8.1: ${PATIENT ID}
+QRD.8.13: PAS
+QRD.9: DEM
+QRD.10.1.1: ALL
+QRD.10.1.2: r
+```
+
+
+It is a simple mapping from HL7 fields to their values. The segments should be given in the correct order for the resulting message type (here `QRY_A19`) because GPD does not rearrange segments to ensure the proper order for each message type.
+
+HL7 field specifications (ex. `QRD.7.1`) are separated from their values by a colon. Variable values [will be expanded](#bookmark=id.9maceua7sk04) as in patient and treatment templates. 
+
+At the top of the template you’ll notice two directive lines—a directive line begins with a hash mark ‘#’ followed by a command (i.e. `PROMPT` or `SET`), a variable name (here `PATIENT ID` and `COUNTRY CODE`), a `&lt;-` or `=`, and the “value” of the variable. What the value means depends on the directive:
+
+
+
+*   For `PROMPT` commands, the value is the prompt that will be displayed to the user; it is the user’s typed response to the prompt that will be used as the variable’s value.
+*   For `SET` commands, the variable is set directly to the value with no user interaction.
+
+In either case, the variable can then be used both in the Patient Query Template—as above, where `QRD.8.1` is set to the patent ID that the user entered—and in the Patient Info Template, described below. Note that if no `PROMPT` directives are found in the Patient Query Template, GPD will prompt the user for a Patient ID and assign the response to the variable `PATIENT ID`.
+
+The variables available in the query template are
+
+
+
+*   `${MESSAGE TIMESTAMP}` – the timestamp (in HL7 format) when the query was generated. 
+*   `${UNIQUE ID}` – A unique string (generated from a random UUID).
+*   Any variables defined using `PROMPT` or `SET` directives.
+
+When a new patient is created via an HL7 query, the query response is saved as an associated file for that patient. It can serve as a reference to the original information, and also enables [passthrough segments and response field variables](#bookmark=id.dl81mrr1g0ek) in the treatment message template.
+
+
+#### Patient Info Template {#patient-info-template}
+
+This is the flip side of the Patient Query Template—it specifies how the message returned by the EMR will be mapped to patient information in GPD.
+
+Here’s an example:
+
+
+```
+    Name: ${PID.5.1}, ${PID.5.2}, ${PID.5.5}
+
+    PATIENT ID: ${QRD.8.1}
+
+    DOB: ${PID.7}
+    SEX: ${PID.8}
+
+    Result Interpreter Prefix:       Dr. 
+    Result Interpreter Given Name:   Ryan 
+    Result Interpreter Surname:      Spencer
+
+    Reason For Study: 
+      >  
+      > 
+```
+
+
+Any variables defined using `PROMPT` or `SET` directives in the query template (or the implicit `PATIENT ID` if no `PROMPT` directives were found) are available. Other than those, all <code>${<em>VARIABLE</em>}</code> expansions refer to fields in the HL7 message returned by the server.
+
+The only field required by GPD itself is the `Name:` field at the top of the template; the rest are up to the user.
+
+
+#### Treatment Message Template {#treatment-message-template}
+
+This template determines the format of the HL7 message that will be generated after treatment data is collected. An example:
+
+
+```
+    # SET %IP ADDRESS% = 192.168.4.211
+    # SET %PORT% = 42175
+
+    MSH.3: ECT-base64_base64
+    MSH.4: ECT
+    MSH.5: PAS
+    MSH.6: PAS
+    MSH.7: ${MESSAGE TIMESTAMP}
+    MSH.9.1: MDM
+    MSH.9.2: T02
+    MSH.10: ${UNIQUE ID}
+    MSH.11.1: P
+    MSH.11.2: T
+    MSH.12: 2.6
+    MSH.18: UNICODE UTF-8
+    EVN.1: T02
+    EVN.2: ${TREATMENT TIMESTAMP}
+    PID.3.1: ${PATIENT ID}
+    PID.3.4: Default
+    PID.3.5: PAS
+    PID.5.1: ${PID.5.1}
+    PID.5.2: ${PID.5.2}
+    PID.5.4: ${PID.5.4}
+    PID.5.5: ${PID.5.5}
+    PID.7: ${PID.7}
+    PID.8: ${PID.8}
+    PV1: ${PASSTHROUGH}
+    ORC.1: RE
+    ORC.5: CM
+    ORC.9: ${MESSAGE TIMESTAMP}
+    OBR.1: 1
+    OBR.4.2: Adult
+    OBR.7: ${TREATMENT TIMESTAMP}
+    OBR.8: ${TREATMENT TIMESTAMP}
+    OBR.20: 1
+    OBR.22: ${MESSAGE TIMESTAMP}
+    OBR.24: CUS
+    OBR.25: F
+    OBR.31.2: ${REASON FOR STUDY}
+    OBR.32.1.2: ${RESULT INTERPRETER SURNAME}
+    OBR.32.1.3: ${RESULT INTERPRETER GIVEN NAME}
+    OBR.32.1.6: ${RESULT INTERPRETER PREFIX}
+    OBR.32.2: ${TREATMENT TIMESTAMP}
+    OBR.32.3: ${TREATMENT TIMESTAMP}
+    OBR.34.1.2: VT
+    TXA.1: ${UNIQUE ID}
+    TXA.2: DI
+    TXA.3: AP
+    TXA.7: ${TREATMENT TIMESTAMP}
+    TXA.12: ${PATIENT ID}-${TREATMENT TIMESTAMP}
+    TXA.16: ${PDF FILENAME}
+    TXA.17: LA
+    OBX.1: 1
+    OBX.2: ED
+    OBX.3.1: FIND
+    OBX.3.2: FINDINGS
+    OBX.3.3: LB
+    OBX.4: 2
+    OBX.5.1: DOC
+    OBX.5.2: ED
+    OBX.5.3: PDF
+    OBX.5.4: Base64
+    OBX.5.5: ${PDF BASE64}
+    OBX.11: F
+```
+
+
+In this template we once again have certain special variables:
+
+
+
+*   `${MESSAGE TIMESTAMP}, ${UNIQUE ID}` – Same meanings as in the Query Template
+*   `${TREATMENT TIMESTAMP}` – HL7 timestamp of the time of treatment collection.
+*   `${PDF FILENAME}` – filename of the generated PDF treatment report.
+*   `${PDF PATH}` `–` path to the generated PDF treatment report. This path will be valid until the user quits GPD.
+*   `${PDF BASE64}` – PDF contents in Base64 encoding.
+*   Any variables defined using `PROMPT` or `SET` directives.
+
+All other variable values are taken from the patient and treatment information as entered by the user, like `${REASON FOR STUDY}` in the example, or from passthrough segments and query response field values, both of which are described below.
+
+If the patient or treatment was originally created via an HL7 query, then you have two additional features available in the treatment message template: passthrough segments, and response field variables. A passthrough segment looks like
+
+
+```
+    PV1: ${PASSTHROUGH}
+```
+
+
+(where `PV1` can be any segment ID). When GPD is generating the HL7 treatment message, it will pass through, unchanged, any corresponding segments that were received in the server query response.
+
+Additionally,  you can refer to field values from the query response messages using the standard HL7 field value syntax, ex `${QRD.8.1}`.  In the example template, these are used to set the value of various fields of the `PID` segment.
+
+
+#### Setting Network Preferences in Templates {#setting-network-preferences-in-templates}
+
+The settings chosen on the [HL7 tab](#preferences) of Preferences (IP address, etc.) are the default connection parameters; a particular template can override any of those settings. The method of doing this is to use the `SET` directive to change the value of one of the below special variables. Note that all of the special variable names start and end with percent `%` characters.
+
+
+<table>
+  <tr>
+   <td><strong>Variable Name</strong>
+   </td>
+   <td><strong>Corresponding Preference</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><code>%IP ADDRESS%</code>
+   </td>
+   <td>IP address
+   </td>
+  </tr>
+  <tr>
+   <td><code>%PORT%</code>
+   </td>
+   <td>Port
+   </td>
+  </tr>
+  <tr>
+   <td><code>%TIMEOUT%</code>
+   </td>
+   <td>Network timeout (in seconds)
+   </td>
+  </tr>
+  <tr>
+   <td><code>%HALF CLOSE%</code>
+   </td>
+   <td>Half-close socket when sending query (<code>true</code> or <code>false</code>)
+   </td>
+  </tr>
+  <tr>
+   <td><code>%MLLP CLOSE%</code>
+   </td>
+   <td>Close socket after MLLP reply (<code>true</code> or <code>false</code>)
+   </td>
+  </tr>
+</table>
+
+
+An example of setting connection preferences:
+
+
+```
+    # SET %IP ADDRESS% = 192.168.4.211
+    # SET %HALF CLOSE% = false
+```
+
+
+
+### Network Transport and File Format {#network-transport-and-file-format}
+
+**Patient Query (MLLP over TCP/IP)**
+
+GPD opens a TCP/IP socket connection to the specified IP address and port and sends the query message in MLLP-block format:
+
+	<code>&lt;0x0B><em>HL7-MESSAGE</em>&lt;0X1C>&lt;0X0D></code>
+
+It waits on the same socket connection to read a reply from the server, also in MLLP-block format. If the _Close socket after MLLP reply_ preference is checked, GPD will close the socket once the message is received; otherwise, GPD will wait for the server to close the socket.
+
+**Treatment Report (MLLP over TCP/IP)**
+
+GPD opens a TCP/IP socket connection to the specified IP address and port and sends the treatment report message in MLLP-block format. After the bytes are transmitted, GPD closes the socket without reading an acknowledgement.
+
+**Treatment Report (Filesystem)**
+
+GPD writes the bytes of the treatment report message to the file in standard HL7 format with carriage returns (`0x0D`) at the end of each segment.
+
+
+
+
+## Markers {#markers}
+
+GPD supports inserting _markers _in treatment graphs, both during collection and when reviewing a graph. A marker is a user-defined indicator that something has occurred at a certain point during data collection, for instance that treatment was administered, the seizure ended, or an artifact was present. 
+
+
+        Note: To use markers, you'll need to set both Treatment Collection and Treatment Viewer to `GPD` in Preferences, and ensure that in the Monitoring Screen, the menu option `Collection→Monitoring Data Format→GPDT` is selected.
+
+
+
+<p id="gdcalert21" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image18.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert22">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image18.png "image_tooltip")
+
+
+_In the above screenshot, you see a "Patient Disconnected" marker just after the 6s line._
+
+
+
+
+### Markers During Collection {#markers-during-collection}
+
+From the `Markers` menu of the Monitoring / Collection window, you can define up to nine markers that can be inserted at any time during collection. 
+
+
+
+<p id="gdcalert22" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image19.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert23">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image19.png "image_tooltip")
+
+
+To insert a given marker, simply press the appropriate number key on the keyboard (for instance, pressing `7` will insert the 7th marker).
+
+
+### Markers in the Review Screen {#markers-in-the-review-screen}
+
+On the GPD Review Treatment screen, you can right click any point in the graph to insert or delete a marker. The text for these markers do not have to be one of the nine pre-defined types, but can be anything you type. Clicking one of the preset buttons will load the text and color for that preset.
+
+Note that you can only use markers when viewing a `GPDT` file—the `DAT` format does not support markers.
+
+
+
+
+## Finalizing Treatments {#finalizing-treatments}
+
+Most often, you will want to save the results of your treatment in some external format—a PDF report or HL7 message—for integration into an EMR or archival. A treatment that has been successfully exported is said to be _finalized_, and if all the treatments of a given patient have been finalized, then that patient is said to be finalized as well. GPD provides a few mechanisms to mark treatments as finalized, and to spot treatments and patients that have not yet been finalized.
+
+
+### Preferences {#preferences}
+
+The Preferences window has a tab that allows you to set finalization options:
+
+
+
+<p id="gdcalert23" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image20.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert24">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image20.png "image_tooltip")
+
+
+**Show finalization status in treatment list**
+
+
+    If checked, in the treatment list the date/time will be annotated to indicate whether that treatment has been finalized.
+
+**Finalized display values**
+
+
+    This lets you set the text that is shown in the treatment list (and as a field value, see below) when a treatment is finalized or not finalized, respectively. The default values are a check mark[^3] " √ " for finalized treatments, and blank text for those that are not.
+
+**Finalize after HL7 message generation**
+
+
+    If checked, when a treatment is successfully saved as an HL7 message in the drop-folder or transmitted via MLLP, it will be marked as finalized.
+
+**Finalized after post-collection PDF export**
+
+
+    If checked, after a treatment report is automatically saved as a PDF (via the _Export/Printing→Save Treatment Report PDF after collection_ preference) the treatment will be marked as finalized.
+
+
+### Patient and Treatment List Controls {#patient-and-treatment-list-controls}
+
+In the treatment list, you can select the _Treatment→Mark as finalized_ menu item (or press the shortcut key `Ctrl+K`) to mark a treatment as finalized; likewise with _Treatment_→_Unmark as finalized_ (`Shift+Ctrl+K`). If the _Show finalization status in treatment list_ preference is checked, you'll see the finalization status of the treatment in the list at the left of the window.
+
+In the patient list, the _View→Show only unfinalized patients_ (`Ctrl+U`) menu item will, if checked, filter the table of patients so that only those whose treatments have not all been finalized are shown. Since the finalization status of a patient is accessible as a [field](#database-fields) named "FINALIZED", you can set one of the columns in the patient table (using _View→Configure Table Columns_) to show that field, and then sort by it. By pressing `Ctrl+U`, you can quickly toggle between showing all patients and only those still unfinalized.
+
+
+### 
+    
+
+
+## Patient Summary Reports {#patient-summary-reports}
+
+
+### Overview {#overview}
+
+This is a somewhat advanced feature that allows a user to generate a report that contains data from all the user's patient and treatment information. The basic idea is that GPD builds up a hierarchical data model that contains a sequence of all the user's patients, and for each patient, a sequence of that patient's treatments. This model is fed to a template that can output a report in any textual format (principally plain-text, XML, or HTML).
+
+
+### Data Model {#data-model}
+
+The model is based on _hashes_, that map a key to a value. The hierarchy of hashes is presented in this diagram:
+
+
+
+<p id="gdcalert24" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image21.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert25">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image21.png "image_tooltip")
+
+
+When you invoke the command to generate a patient summary report (in the Patient List,  \
+`File `menu→`Generate Patient Summary Report…`), you will be presented with a dialog to choose the date range for the report:
+
+
+
+<p id="gdcalert25" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image22.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert26">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image22.png "image_tooltip")
+
+
+Only those treatments that occurred within the chosen date range will be considered when building the data model, and it is the start date and end date entered here that appear in the `startDate` and `endDate` keys of the root hash. The `totalTreatments` key contains the total number of treatments for all patients in the date range, and in the `treatments` key is a sequence of patient hashes.
+
+Each of the patient hashes has all of the fields found in the patient info, for instance `PATIENT ID`, `DOB`, `REFERRING PHYSICIAN`, etc., as well as two other special keys: `numTreatments`, which contains the number of treatments for that patient in the chosen date range; and `treatments`, which is a sequence of treatment hashes.
+
+Each treatment hash has all of the fields found in the treatment info—`% ENERGY SET`, `EEG ENDPOINT`, etc.—as well as `TREATMENT DATE`.
+
+
+### Report Template {#report-template}
+
+In the Preferences window `Templates` tab is a button to edit the `Patient Summary` template. The template is in [FreeMarker](https://freemarker.apache.org/docs/index.html) FTL format—FreeMarker is a powerful but complex templating engine that can be massaged into doing almost anything you need, but explaining its usage is far outside the scope of this manual. I'll give a relatively straightforward example below, and for any particular reporting needs you may have, please contact us at <code>[GPD@elektrika-inc.com](mailto:GPD@elektrika-inc.com)</code>.
+
+In reading the below template, note that variables are referenced using the same `${VARIABLE}` syntax as in GPD patient and treatment templates, and that keys of the patient and treatment hashes are referenced as <code>${patient["<em>FIELD</em>"]}</code> and <code>${treatment["<em>FIELD</em>"]}</code> respectively. Alternatively, if the <code><em>FIELD </em></code>name doesn't contain any spaces or punctuation, you can reference it as <code>${patient.<em>FIELD</em>}</code> and <code>${treatment.<em>FIELD</em>}</code> (as is done in the example below with <code>${patient.numTreatments}</code>).
+
+
+
+The template itself:
+
+
+```
+    <#ftl output_format="plainText">
+
+    == Patient Treatment Summary (${startDate} to ${endDate}) ==
+
+    ${totalTreatments} treatments were performed.
+
+    <#list patients as patient>
+    Patient ID: ${patient["PATIENT ID"]!"(no ID)"} [${patient.numTreatments} treatments]
+      Dates/Times:
+        <#list patient.treatments as treatment>
+        ${treatment["TREATMENT DATE"]}
+        </#list>
+    <#sep>
+
+    </#sep>
+    </#list>
+```
+
+
+The output of this template when run against patient data might be
+
+
+```
+    == Patient Treatment Summary (2020-05-25 to 2020-06-30) ==
+
+    7 treatments were performed.
+
+    Patient ID: CARM31F
+    [4 treatments]
+      Dates/Times:
+        2020-06-01 11:15
+        2020-06-03 14:23
+        2020-06-05 09:32
+        2020-06-06 10:24
+
+    Patient ID: MILJ55M
+    [3 treatments]
+      Dates/Times:
+        2020-05-29 14:49
+        2020-05-30 13:11
+        2020-06-02 10:54
+```
+
+
+
+
+
+## Preferences {#preferences}
+
+The Preferences screen is found in the `File` menu of the Login window. The various options are grouped into categories, each in a separate tab:
+
+
+
+<p id="gdcalert26" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image23.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert27">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+
+
+![alt_text](images/image23.png "image_tooltip")
+
+
+**General**
+
+
+    Options that affect the overall behavior of the program, including the font used for the Patient and Treatment information text areas.
+
+**Treatment List / Chart**
+
+
+    To configure the appearance and behavior of the Treatments List window and Chart.
+
+**Monitoring/Review**
+
+
+    Allows you to set the minimum and maximum values for the horizontal scale of the Monitoring/Collection and Graph Review screens.
+
+**Export / Printing**
+
+
+    These options allow you to customize the appearance and content of PDF reports.
+
+**HL7**
+
+
+    Network and template options that control how GPD generates and processes HL7 messages.
+
+**Templates**
+
+
+    Edit the Patient, Treatment, and Patient Summary templates, and configure the behavior of automatic template field insertion.
+
+**Summaries**
+
+
+    Options to modify the treatment summary sent by the Thymatron before it's stored in GPD.
+
+**Troubleshooting**
+
+
+    Here you can enable additional logging to aid in debugging program bugs, and open the folder where GPD log files are kept.
+
+
+
+
+## Keyboard Shortcuts {#keyboard-shortcuts}
+
+**Login Window**
+
+	`Ctrl+G`	Login as guest user
+
+	`Ctrl+Alt+P`	Preferences
+
+	`Ctrl+Q`	Quit Program
+
+**Patient List**
+
+	`Ctrl+E`	View selected patient's treatments
+
+	`Ctrl+W`	Logout
+
+	`Ctrl+Q`	Quit Program
+
+	`Ctrl+F`	Go to Search field
+
+	`Ctrl+N`	Collect new treatment for selected patient
+
+	`Ctrl+U`	Show only unfinalized patients
+
+	`Ctrl+Alt+P`	Preferences
+
+**Treatment List**
+
+	`Ctrl+E`	View treatment graph
+
+	`Ctrl+W`	Close Treatment List
+
+	`Ctrl+F`	Go to Search field
+
+	`Ctrl+N`	Collect new treatment
+
+	`Ctrl+K`	Mark treatment as finalized
+
+	Ctrl+Shift`+K`	Unmark treatment as finalized
+
+	`Ctrl+I`	Edit Patient Info
+
+	`Ctrl+R`	Treatments chart
+
+	Ctrl`+`Shift`+R`	Default Treatments chart
+
+	Ctrl`+`Shift`+P`	Printable Treatments chart
+
+	`Ctrl+G`	Treatment graph
+
+	`Ctrl+Alt+P`	Preferences
+
+**Treatment Chart**
+
+	`Enter`	Edit treatment info
+
+	`Ctrl+I`	Edit Patient Info
+
+	`Ctrl+P`	Print table
+
+**Template Tools**
+
+	(In Patient and Treatment List information areas)
+
+	`Ctrl+T`	Insert template field
+
+	`Ctrl+L`	Complete current field
+
+	`Ctrl+M`	Insert all missing template fields
+
+**Monitoring / Collection Window**
+
+	`Ctrl+W`	Close window
+
+	`F5`	Start/Stop Collection
+
+	Ctrl+Shift`+S`	Save Monitoring Data
+
+	`1-9`	Insert respective marker
+
+
+## Additional Thanks {#additional-thanks}
+
+Nils Freundlieb  _ [Dr.med., Universitätsklinikum Hamburg-Eppendorf]_
+
+
+    provided the principal impetus for program development, and valuable insight into both clinical research methodologies and program usability.
+
+Ralf Berninger  _ [FBI Medizintechnik GmbH]_
+
+
+    facilitated development through his deep experience in and advocacy of the practice of ECT/EKT.
+
+Hideto Hirasawa	_[Ph.D., M.D., President, Kohden Medical Co., Ltd]	   _and
+
+ Daisuke Kikuchi	_[formerly of Kohden Medical Co., Ltd]_
+
+
+    performed extensive testing and provided detailed and informative program reports, particularly with regards to ensuring correct handling of multi-byte character sets.
+
+
+<!-- Footnotes themselves at the bottom. -->
+## Notes
+
+[^1]:
+     Setting `store-contents=true` will also disable GPD's built-in database backup, normally controlled by the `num-backups` `gpd.config` property, since when the DB holds file contents it can grow quite large.
+
+[^2]:
+
+     You can find a ZIP containing .jar for MS SQL that is compatible with GPD at [this link](https://app.box.com/shared/static/al5zkkbcmkgb8fwihvmn4oeju54ygejr.zip). If you use integrated authentication, rather than a username and password, you'll also need to install the two DLLs somewhere on your system path
+
+[^3]:
+     Actually a square root sign, U+221A, to be compatible with more fonts.
+
+:wrap=soft:maxLineLen=120:
