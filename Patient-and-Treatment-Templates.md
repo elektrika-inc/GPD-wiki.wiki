@@ -50,6 +50,8 @@ Patient: ${PATIENT ID:}
 Anesthesia: ${PREVIOUS.ANESTHESIA:(none)}
 ```
 
+#### Variable-Syntax
+
 There are a few additional points to note here. First, you see _variable_ syntax: the name
 of a different field enclosed in `${ }` with a default value given after the colon, i.e.
 `${VARIABLE:&lt;default value>}`. When you insert a template field, that variable will be
