@@ -1,53 +1,4 @@
 
-## Finalizing Treatments
-
-Most often, you will want to save the results of your treatment in some external format – a PDF report or HL7 message – for integration into an EMR or archival. A treatment that has been successfully exported is said to be _finalized_, and if all the treatments of a given patient have been finalized, then that patient is said to be finalized as well. GPD provides a few mechanisms to mark treatments as finalized, and to spot treatments and patients that have not yet been finalized.
-
-
-### Preferences
-
-The Preferences window has a tab that allows you to set finalization options:
-
-
-
-<p id="gdcalert23" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image20.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert24">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image20.png "image_tooltip")
-
-
-**Show finalization status in treatment list**
-
-
-    If checked, in the treatment list the date/time will be annotated to indicate whether that treatment has been finalized.
-
-**Finalized display values**
-
-
-    This lets you set the text that is shown in the treatment list (and as a field value, see below) when a treatment is finalized or not finalized, respectively. The default values are a check mark[^3] " √ " for finalized treatments, and blank text for those that are not.
-
-**Finalize after HL7 message generation**
-
-
-    If checked, when a treatment is successfully saved as an HL7 message in the drop-folder or transmitted via MLLP, it will be marked as finalized.
-
-**Finalized after post-collection PDF export**
-
-
-    If checked, after a treatment report is automatically saved as a PDF (via the _Export/Printing→Save Treatment Report PDF after collection_ preference) the treatment will be marked as finalized.
-
-
-### Patient and Treatment List Controls
-
-In the treatment list, you can select the _Treatment→Mark as finalized_ menu item (or press the shortcut key `Ctrl+K`) to mark a treatment as finalized; likewise with _Treatment_→_Unmark as finalized_ (`Shift+Ctrl+K`). If the _Show finalization status in treatment list_ preference is checked, you'll see the finalization status of the treatment in the list at the left of the window.
-
-In the patient list, the _View→Show only unfinalized patients_ (`Ctrl+U`) menu item will, if checked, filter the table of patients so that only those whose treatments have not all been finalized are shown. Since the finalization status of a patient is accessible as a [field](#database-fields) named "FINALIZED", you can set one of the columns in the patient table (using _View→Configure Table Columns_) to show that field, and then sort by it. By pressing `Ctrl+U`, you can quickly toggle between showing all patients and only those still unfinalized.
-
-
-### 
-    
-
-
 ## Patient Summary Reports
 
 
@@ -301,10 +252,5 @@ Hideto Hirasawa	_[Ph.D., M.D., President, Kohden Medical Co., Ltd]	   _and
     performed extensive testing and provided detailed and informative program reports, particularly with regards to ensuring correct handling of multi-byte character sets.
 
 
-<!-- Footnotes themselves at the bottom. -->
-## Notes
-
-[^3]:
-     Actually a square root sign, U+221A, to be compatible with more fonts.
 
 :wrap=soft:maxLineLen=120:
