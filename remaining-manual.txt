@@ -1,180 +1,15 @@
 
-## Configuration and Deployment {#configuration-and-deployment}
+## Database Fields
 
 
-### Single-User Usage {#single-user-usage}
-
-The user can simply unzip the GPD distribution ZIP and run `GPD.exe`. In the program's default configuration, GPD stores data and preferences in the user's Application Data (aka `AppData`) folder.
-
-
-#### Portable Mode {#portable-mode}
-
-GPD can also run in "portable mode", in which it stores its data and configuration in a subdirectory of the GPD program folder. In this way, both the program and data can be moved or copied simply by moving or copying the GPD folder, for instance when keeping GPD on a memory stick.
-
-To enable portable mode, edit the `portable-mode.txt` file in the program folder, and change the last line so that it reads `portable-mode = true`. When you run GPD, it will read the file and start in portable mode.
-
-Note that data saved when running GPD in portable mode will not be available when running GPD in normal mode, and vice-versa—therefore, consider which method you prefer before running the program the first time and stick with it.
-
-
-### Multiple-User Deployment {#multiple-user-deployment}
-
-To install GPD on a shared drive and have it be made available to multiple users, whether by file sharing or terminal services, the administrator should perform a few preliminary steps:
-
-
-
-1. Unzip the GPD distribution into a shared drive. The administrator should have write permission to this location when he runs GPD for the first time; if necessary, right-click `GPD.exe` and "Run as administrator" in step 2 below.
-2. Run `GPD.exe`, enter the appropriate license information, and configure the program by adjusting preferences and templates.
-3. From the Preferences windows, select the `File` Menu→`Export Preferences` command, and save the resulting ZIP file as `initial-prefs.zip` in the `config` subfolder of the GPD program directory (in the same folder as `gpd.config`). By doing that, when a user runs GPD for the first time, his personal preferences and templates will take the value of those just exported.
-4. If necessary, edit `gpd.config` to adjust users' configuration and data directories. By default, both configuration and treatment data are stored in various folders under `${appdata}/GPD` (where `${appdata}` represents the value of the user's `APPDATA` environment variable). If the administrator would prefer that each user store data somewhere else, he can edit the appropriate lines in `gpd.config`. \
-	Any environment variable can be used in the paths by enclosing it in curly brackets `${}`. For instance, you can store each user’s preferences in a separate directory on a shared drive by using a path like: \
- \
-	`user-prefs = W:/GPD_Data/${USERNAME}/user/user.prefs \
- \
-`and GPD will expand `${USERNAME}` into the value of the` %USERNAME%` Windows environment variable.
-5. Edit `database.config` and `gui-config.xml` to make any changes desired for your environment (more info on these files given in the following sections).
-6. If you have configured GPD such that all users share a single database, you can allow users to quickly filter the patient list to see other users' patients by setting `allow-quick-user-patient-switching  = true` in `gpd.config`.
-7. Make the GPD program folder available to users, read-only if desired.
-
-If you've upgraded through a number of GPD versions, your `gpd.config` file may not have all the latest properties or comments; however, in the `reference` subdirectory of your `config` directory, you'll find the latest revisions of all the default configuration files.
-
-
-### Updating {#updating}
-
-The ZIP distribution may be unpacked directly over an existing installation directory—no configuration information will be lost.
-
-Alternatively, you can update GPD in-place by viewing the About dialog (`Help` Menu→`About`…) and clicking `Check for Update`. If an update is found, you can choose to download and install it automatically.
-
-If you don’t have write access to the GPD directory, you can request that the updater run with Administrator privileges by checking the “Run updater with elevated privileges (UAC)” in the Preferences→General tab.
-
-
-### SQL Database Configuration {#sql-database-configuration}
-
-`database.config`, and the various files referenced from it, allow you to integrate GPD into your own SQL database system, if desired. In its default configuration, GPD will store textual and numeric information in its own local database, and binary data—files associated with patients or treatments, or data collected from devices—in the filesystem (as configured by the `files-dir` property in `gpd.config`). By setting 
-
-
-```
-store-contents = true
-```
-
-
-in `database.config`, GPD will also store the contents of all binary files in the SQL DB, and use the filesystem only as a cache[^1]. This is most useful if, rather than using GPD's default embedded DB, you configure GPD to interface with an existing DB server. As for how to do that...read on.
-
-Update: from version 5.5.6 onward, GPD has built-in support for MS SQL Server. See the comments in `database.config` for information on how to configure GPD to use SQL Server.
-
-In the `dbconf` subdirectory of the GPD program folder, you'll find two main points of entry: the first is in the `sql` directory: these are the scripts that create the DB schema, define SQL stored procedures, and check that everything is in place each time the program is run. When GPD initializes its database connection, it will execute the script indicated by the `check-db-setup-script` property in `database.config`. That script in turn references the others that you find in the same folder.
-
-The second point of entry is the `hsqldb-mybatis-gpd.properties` and `hsqldb-mybatis-gpd-config.xml` files in the `dbconf\resources\com\elektrika\gpd \mybatis` folder (and referenced by the `mybatis-properties-resource` and `mybatis-config-resource` settings in database.config). The former specifies the JDBC driver, connection URL, username, and password that will be used to make database connections, and the second configures the lightweight ORM (MyBatis) that GPD uses to interface with an SQL DB. 
-
-The SQL database that is shipped with GPD is HSQLDB, and the dialect of SQL used to write the default SQL scripts and mapper statements is very close to standard ANSI SQL.
-
-And so, to adapt GPD to use your particular SQL DB:
-
-
-
-1. Put the `.jar` containing a JDBC driver for your SQL database into the `lib` directory of the GPD program folder[^2].
-
-
-2. Make a new directory in `sql` directory, next to the `hsqldb` folder (let's call it `MSSQL` for the purpose of this example), and copy all the `.sql` files from `hsqldb` into `MSSQL`. You will not need to modify any of the programming commands (i.e. those that start with a `*` or `\`), but only the SQL statements themselves.
-3. Change `database.config` to point to your new script: \
-	`check-db-setup-script = dbconf/MSSQL/check-db-setup.sql`
-4. Make copies of the ._xml_ and ._properties_ files in `dbconf\resources\com\elektrika\gpd\mybatis` and give them appropriate names. For instance, \
- \
-`  hsqldb-gpd-mapper.xml          →  MSSQL-gpd-mapper.xml \
-  hsqldb-utility-mapper.xml      →  MSSQL-utility-mapper.xml \
-  hsqldb-mybatis-gpd.properties  →  MSSQL-gpd.properties \
-  hsqldb-mybatis-gpd-config.xml  →  MSSQL-gpd-config.xml \
- \
-`It's important to use new names for your modifications so that the files are not overwritten when GPD is updated to a new version. (And we're leaving them in the same directory so that we don't need to change the "namespace" settings of the mappers).
-5. Adjust three lines in `MSSQL-gpd-config.xml` to refer to the other files you created (the first is a `&lt;properties/>` element near the top of the file, and the other two are in `&lt;mapper/>` elements near the bottom).
-6. Edit the JDBC properties in `MSSQL-gpd.properties` to match the database and authentication parameters you want GPD to use. You probably will use a literal connection string as the `urltemplate` property, so no need to worry about the `${database-dir}` and `${dbname}` variables.
-7. Edit the SQL code in `MSSQL-gpd-mapper.xml` and `MSSQL-utility-mapper.xml` to conform to the dialect used in your SQL system.
-8. Change `database.config` to point to your new configuration: \
-` mybatis-config-resource = com/elektrika/gpd/mybatis/MSSQL-gpd-config.xml`
-
-
-#### Commentary on GPD's SQL Code {#commentary-on-gpd's-sql-code}
-
-Most of the SQL used in GPD—both in the setup `.sql` scripts and the mapper XML files—is quite simple. The fragments enclosed in `#{}` are just variable substitutions that will be filled in at runtime, and can be left as-is, unless you need to fundamentally change the database schema. The only areas in the SQL code that may cause some difficulty are the stored procedures found in `define-routines.sql` and the `MERGE` statements in `hsqldb-gpd-mapper.xml` relating to storing file contents.
-
-The routines are written in ISO standard [SQL/PSM](https://en.wikipedia.org/wiki/SQL/PSM), but most databases do not support the standard directly, instead using their own individual dialect, like Oracle's PL/SQL or MS SQL Server's T-SQL. Most of the procedures should be straightforward to translate, though do take note of the various `GET_PATIENT` and `GET_TREATMENT` procedures, which use database cursors to return multiple result sets.
-
-In case your database doesn't support `MERGE`, there are two example procedures given at the end of `define-routines.sql` that show how the `MERGE` mappings could be implemented as stored procedures.
-
-If you would like to integrate support for a new database into GPD, contact me at [GPD@elektrika-inc.com](mailto:GPD@elektrika-inc.com) and we can collaborate to make it work.
-
-
-### Customizing the UI {#customizing-the-ui}
-
-In gpd.config, the property `gui-config` indicates an XML file, by default `gui-config.xml` that allows you to customize certain aspects of the user interface—currently, the button bars on both the patient and treatment list screens.
-
-The default configuration XML is given below, along with the two resulting button bars for the treatment list and patient list, respectively. The `&lt;label>` element is optional, and each `&lt;button-bar>` can have as many `&lt;button>` elements as you would like, though the screen size of the window imposes a practical limit. The `text` attribute of each `&lt;button>` specifies what text appears on the button, and the `action` attribute corresponds to the menu item whose action you want the button to perform. The `action` can be upper- or lowercase, and you can leave out the ellipses "..." for menu items (like `Patient Files...` in the Patient menu) that have them.
-
-Making a custom button bar is useful for putting commonly used commands directly in front of the user, and can also provide for using your own clearer terminology for certain actions—for instance, you could create a button named "Transmit to Server" that would invoke the "`SEND TREATMENT VIA MLLP`" action.
-
-Default `gui-config.xml`:
-
-
-```
-<GPD>
-  <treatment-list>
-    <button-bar>
-      <label text="TREATMENT:" />
-      <button text="COLLECT NEW" action="COLLECT NEW TREATMENT" />
-      <button text="View Graph" action="VIEW GRAPH" />
-      <button text="Delete" action="DELETE TREATMENT" />
-      <button text="Change Date" action="CHANGE DATE" />
-      <button text="Files" action="ASSOCIATED FILES" />
-      <button text="Compare" action="COMPARE TREATMENTS" />
-    </button-bar>
-  </treatment-list>
-  <patient-list>
-    <button-bar>
-      <label text="PATIENT:" />
-      <button text="New" action="NEW PATIENT" />
-      <button text="Delete" action="DELETE PATIENT" />
-      <button text="View Treatments" action="VIEW TREATMENTS" />
-      <button text="Collect New Treatment" action="COLLECT NEW TREATMENT" />
-      <button text="Files" action="PATIENT FILES" />
-    </button-bar>
-  </patient-list>
-</GPD>
-```
-
-
-Resulting button bars:
-
-
-    
-
-<p id="gdcalert10" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert11">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image7.png "image_tooltip")
-
-
-
-    
-
-<p id="gdcalert11" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert12">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image8.png "image_tooltip")
-
-
-
-
-
-## Database Fields {#database-fields}
-
-
-### Overview of Fields {#overview-of-fields}
+### Overview of Fields
 
 All electronic record systems use the concept of _fields_ to organize information. For instance, in a typical patient database, each person has a "Name", "ID #", "Date of Birth", etc. Most systems have a fixed set of standard fields along with a few blank spaces that can be used as custom fields.
 
 GPD takes a flexible approach where users can define whatever fields they need for patient and treatment records just by typing information using a certain convention. For instance, to add a standard ID field to a patient's information, you just write "`PATIENT ID: 123456`"; or to add something more obscure, you could use "`Favorite Color: Maroon`". If multiple patients (or treatments) use the same field names, then you can analyze and export data using those fields as though they were built-in.
 
 
-### Field Parsing {#field-parsing}
+### Field Parsing
 
 What constitutes a treatment or patient field are not predetermined, but rather collected from the textual content in the patient/treatment info text areas based on a convention: any line that starts with a letter and doesn't have two consecutive whitespace characters before the first colon, is considered a field, holding data from that line and all subsequent _field-value_ lines.
 
@@ -219,12 +54,12 @@ In addition to all the fields derived from collected treatment data (i.e. `% Ene
 
 
 
-## **Patient and Treatment Templates** {#patient-and-treatment-templates}
+## **Patient and Treatment Templates**
 
 There are certain fields that you may need to insert into the info areas for multiple patients or treatments, such as `Patient ID`, `Sex`, treatment `Anesthesia`, etc. Rather than enter the information manually each time, you can use GPD's flexible _template_ mechanism to define a common set of fields that can be inserted efficiently when you're editing patient or treatment info.
 
 
-### Template File Format {#template-file-format}
+### Template File Format
 
 Patients and Treatments each has its own template file. These can be viewed or edited on the `Templates `tab of the Preferences screen.
 
@@ -257,7 +92,7 @@ There are a few additional points to note here. First, you see _variable_ syntax
 It is generally a good idea to keep the field names in the Patient and Treatment templates distinct from each other, so that there's no confusion about the source of a field's value.
 
 
-### Additional Variables {#additional-variables}
+### Additional Variables
 
 
 ```
@@ -309,7 +144,7 @@ PATIENT TREATMENT NO
     In Treatment templates, this indicates the position of the current treatment among the patient's treatment list. That is, the oldest treatment has a `PATIENT TREATMENT NO` of 1, the second-oldest treatment is 2, etc.
 
 
-### Inserting Template Fields {#inserting-template-fields}
+### Inserting Template Fields
 
 There are three commands for using template fields while editing patient or treatment info that can be accessed from the `Template` menu, or with keyboard shortcuts.
 
@@ -339,7 +174,7 @@ There are three commands for using template fields while editing patient or trea
     Any template fields not in the current info area will be appended, prompting you for values if necessary. This is a good command to set up a new patient or treatment with all your required fields.
 
 
-### Template Settings {#template-settings}
+### Template Settings
 
 The settings for patient and treatment templates are found in the `Templates` tab of the program [Preferences](#preferences) screen.
 
@@ -377,7 +212,7 @@ By selecting the above two options, you can automatically populate a new patient
 
 
 
-## Analysis {#analysis}
+## Analysis
 
 From the `Analysis` menu of the Treatment List you can access the `Treatments Chart` and `Treatments Graph`. The operation of these two choices is similar (except for the way the data is presented).
 
@@ -412,7 +247,7 @@ Back to the Choose Treatment Fields screen—
 Once you click `Proceed`, the chart or graph will appear.
 
 
-### Treatments Chart {#treatments-chart}
+### Treatments Chart
 
 
 
@@ -440,7 +275,7 @@ The `Printable Treatments Chart` menu item is similar, except that it will load 
 
 
 
-### Treatments Graph {#treatments-graph}
+### Treatments Graph
 
 
 
@@ -460,7 +295,7 @@ Treatment Selection` and `Field Selection` dialogs again.
 
 
 
-### Preferences for Treatment Chart and Graph {#preferences-for-treatment-chart-and-graph}
+### Preferences for Treatment Chart and Graph
 
 The `Treatment List/Chart` tab in Preferences allows certain configuration of the Analysis functions.
 
@@ -510,7 +345,7 @@ The `Treatment List/Chart` tab in Preferences allows certain configuration of th
 
 
 
-## Exporting and Printing Treatment Reports {#exporting-and-printing-treatment-reports}
+## Exporting and Printing Treatment Reports
 
 GPD can export—individually, in batch, and automatically—PDF versions of the treatment printout, including the graph and the summary. It can also export treatment info (structured by the fields used) as a CSV file that you can import into Excel or other spreadsheets. Finally, graph traces can be exported in EDF format for further analysis.
 
@@ -624,7 +459,7 @@ The format of exported PDF treatment reports can be customized extensively using
 
 
 
-## HL7 Functionality {#hl7-functionality}
+## HL7 Functionality
 
 GPD provides two aspects of HL7 integration:
 
@@ -636,7 +471,7 @@ GPD provides two aspects of HL7 integration:
 The formats of the query and treatment-report messages, and the interpretation of the reponse to the patient query, are all configured via templates, which are described below.
 
 
-### Preferences {#preferences}
+### Preferences
 
 The HL7 tab in program preferences controls GPD’s interface with an EMR system:
 
@@ -704,10 +539,10 @@ The HL7 tab in program preferences controls GPD’s interface with an EMR system
     Edit the respective template in a text-editor window.
 
 
-### Templates {#templates}
+### Templates
 
 
-#### Patient Query Template {#patient-query-template}
+#### Patient Query Template
 
 The query template specifies the contents of the HL7 message that will be sent to the server to retrieve patient information when adding a new patient.
 
@@ -771,7 +606,7 @@ The variables available in the query template are
 When a new patient is created via an HL7 query, the query response is saved as an associated file for that patient. It can serve as a reference to the original information, and also enables [passthrough segments and response field variables](#bookmark=id.dl81mrr1g0ek) in the treatment message template.
 
 
-#### Patient Info Template {#patient-info-template}
+#### Patient Info Template
 
 This is the flip side of the Patient Query Template—it specifies how the message returned by the EMR will be mapped to patient information in GPD.
 
@@ -801,7 +636,7 @@ Any variables defined using `PROMPT` or `SET` directives in the query template (
 The only field required by GPD itself is the `Name:` field at the top of the template; the rest are up to the user.
 
 
-#### Treatment Message Template {#treatment-message-template}
+#### Treatment Message Template
 
 This template determines the format of the HL7 message that will be generated after treatment data is collected. An example:
 
@@ -900,7 +735,7 @@ If the patient or treatment was originally created via an HL7 query, then you ha
 Additionally,  you can refer to field values from the query response messages using the standard HL7 field value syntax, ex `${QRD.8.1}`.  In the example template, these are used to set the value of various fields of the `PID` segment.
 
 
-#### Setting Network Preferences in Templates {#setting-network-preferences-in-templates}
+#### Setting Network Preferences in Templates
 
 The settings chosen on the [HL7 tab](#preferences) of Preferences (IP address, etc.) are the default connection parameters; a particular template can override any of those settings. The method of doing this is to use the `SET` directive to change the value of one of the below special variables. Note that all of the special variable names start and end with percent `%` characters.
 
@@ -955,7 +790,7 @@ An example of setting connection preferences:
 
 
 
-### Network Transport and File Format {#network-transport-and-file-format}
+### Network Transport and File Format
 
 **Patient Query (MLLP over TCP/IP)**
 
@@ -976,7 +811,7 @@ GPD writes the bytes of the treatment report message to the file in standard HL7
 
 
 
-## Markers {#markers}
+## Markers
 
 GPD supports inserting _markers _in treatment graphs, both during collection and when reviewing a graph. A marker is a user-defined indicator that something has occurred at a certain point during data collection, for instance that treatment was administered, the seizure ended, or an artifact was present. 
 
@@ -996,7 +831,7 @@ _In the above screenshot, you see a "Patient Disconnected" marker just after the
 
 
 
-### Markers During Collection {#markers-during-collection}
+### Markers During Collection
 
 From the `Markers` menu of the Monitoring / Collection window, you can define up to nine markers that can be inserted at any time during collection. 
 
@@ -1011,7 +846,7 @@ From the `Markers` menu of the Monitoring / Collection window, you can define up
 To insert a given marker, simply press the appropriate number key on the keyboard (for instance, pressing `7` will insert the 7th marker).
 
 
-### Markers in the Review Screen {#markers-in-the-review-screen}
+### Markers in the Review Screen
 
 On the GPD Review Treatment screen, you can right click any point in the graph to insert or delete a marker. The text for these markers do not have to be one of the nine pre-defined types, but can be anything you type. Clicking one of the preset buttons will load the text and color for that preset.
 
@@ -1020,12 +855,12 @@ Note that you can only use markers when viewing a `GPDT` file—the `DAT` format
 
 
 
-## Finalizing Treatments {#finalizing-treatments}
+## Finalizing Treatments
 
 Most often, you will want to save the results of your treatment in some external format—a PDF report or HL7 message—for integration into an EMR or archival. A treatment that has been successfully exported is said to be _finalized_, and if all the treatments of a given patient have been finalized, then that patient is said to be finalized as well. GPD provides a few mechanisms to mark treatments as finalized, and to spot treatments and patients that have not yet been finalized.
 
 
-### Preferences {#preferences}
+### Preferences
 
 The Preferences window has a tab that allows you to set finalization options:
 
@@ -1058,7 +893,7 @@ The Preferences window has a tab that allows you to set finalization options:
     If checked, after a treatment report is automatically saved as a PDF (via the _Export/Printing→Save Treatment Report PDF after collection_ preference) the treatment will be marked as finalized.
 
 
-### Patient and Treatment List Controls {#patient-and-treatment-list-controls}
+### Patient and Treatment List Controls
 
 In the treatment list, you can select the _Treatment→Mark as finalized_ menu item (or press the shortcut key `Ctrl+K`) to mark a treatment as finalized; likewise with _Treatment_→_Unmark as finalized_ (`Shift+Ctrl+K`). If the _Show finalization status in treatment list_ preference is checked, you'll see the finalization status of the treatment in the list at the left of the window.
 
@@ -1069,15 +904,15 @@ In the patient list, the _View→Show only unfinalized patients_ (`Ctrl+U`) menu
     
 
 
-## Patient Summary Reports {#patient-summary-reports}
+## Patient Summary Reports
 
 
-### Overview {#overview}
+### Overview
 
 This is a somewhat advanced feature that allows a user to generate a report that contains data from all the user's patient and treatment information. The basic idea is that GPD builds up a hierarchical data model that contains a sequence of all the user's patients, and for each patient, a sequence of that patient's treatments. This model is fed to a template that can output a report in any textual format (principally plain-text, XML, or HTML).
 
 
-### Data Model {#data-model}
+### Data Model
 
 The model is based on _hashes_, that map a key to a value. The hierarchy of hashes is presented in this diagram:
 
@@ -1107,7 +942,7 @@ Each of the patient hashes has all of the fields found in the patient info, for 
 Each treatment hash has all of the fields found in the treatment info—`% ENERGY SET`, `EEG ENDPOINT`, etc.—as well as `TREATMENT DATE`.
 
 
-### Report Template {#report-template}
+### Report Template
 
 In the Preferences window `Templates` tab is a button to edit the `Patient Summary` template. The template is in [FreeMarker](https://freemarker.apache.org/docs/index.html) FTL format—FreeMarker is a powerful but complex templating engine that can be massaged into doing almost anything you need, but explaining its usage is far outside the scope of this manual. I'll give a relatively straightforward example below, and for any particular reporting needs you may have, please contact us at <code>[GPD@elektrika-inc.com](mailto:GPD@elektrika-inc.com)</code>.
 
@@ -1166,7 +1001,7 @@ The output of this template when run against patient data might be
 
 
 
-## Preferences {#preferences}
+## Preferences
 
 The Preferences screen is found in the `File` menu of the Login window. The various options are grouped into categories, each in a separate tab:
 
@@ -1221,7 +1056,7 @@ The Preferences screen is found in the `File` menu of the Login window. The vari
 
 
 
-## Keyboard Shortcuts {#keyboard-shortcuts}
+## Keyboard Shortcuts
 
 **Login Window**
 
@@ -1302,7 +1137,7 @@ The Preferences screen is found in the `File` menu of the Login window. The vari
 	`1-9`	Insert respective marker
 
 
-## Additional Thanks {#additional-thanks}
+## Additional Thanks
 
 Nils Freundlieb  _ [Dr.med., Universitätsklinikum Hamburg-Eppendorf]_
 
@@ -1324,13 +1159,6 @@ Hideto Hirasawa	_[Ph.D., M.D., President, Kohden Medical Co., Ltd]	   _and
 
 <!-- Footnotes themselves at the bottom. -->
 ## Notes
-
-[^1]:
-     Setting `store-contents=true` will also disable GPD's built-in database backup, normally controlled by the `num-backups` `gpd.config` property, since when the DB holds file contents it can grow quite large.
-
-[^2]:
-
-     You can find a ZIP containing .jar for MS SQL that is compatible with GPD at [this link](https://app.box.com/shared/static/al5zkkbcmkgb8fwihvmn4oeju54ygejr.zip). If you use integrated authentication, rather than a username and password, you'll also need to install the two DLLs somewhere on your system path
 
 [^3]:
      Actually a square root sign, U+221A, to be compatible with more fonts.
