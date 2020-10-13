@@ -1,3 +1,2 @@
-[Introduction](Home)
-
-[List of Guides](List-of-Guides)
+* [Introduction](Home)
+* [List of Guides](List-of-Guides)
