@@ -1,59 +1,4 @@
 
-## Database Fields
-
-
-### Overview of Fields
-
-All electronic record systems use the concept of _fields_ to organize information. For instance, in a typical patient database, each person has a "Name", "ID #", "Date of Birth", etc. Most systems have a fixed set of standard fields along with a few blank spaces that can be used as custom fields.
-
-GPD takes a flexible approach where users can define whatever fields they need for patient and treatment records just by typing information using a certain convention. For instance, to add a standard ID field to a patient's information, you just write "`PATIENT ID: 123456`"; or to add something more obscure, you could use "`Favorite Color: Maroon`". If multiple patients (or treatments) use the same field names, then you can analyze and export data using those fields as though they were built-in.
-
-
-### Field Parsing
-
-What constitutes a treatment or patient field are not predetermined, but rather collected from the textual content in the patient/treatment info text areas based on a convention: any line that starts with a letter and doesn't have two consecutive whitespace characters before the first colon, is considered a field, holding data from that line and all subsequent _field-value_ lines.
-
-A _field-value_ line begins with one or more whitespace characters, and contains at least one non-whitespace character. Thus, a field's value ends when either a blank line or a new field is encountered.
-
-An few examples of valid fields:
-
-
-```
-Age: 43
-
-Frequency: 60 Hz
-Frequency:
-  60 Hz
-
-Anesthesia: Lorazepam
-            Thiopental
-            Lidocaine
-
-Reason For Study: 
-  > Referral by PCP
-  > Emotional Indicators
-```
-
-
-In this example, both "`ANESTHESIA`" and "`REASON FOR STUDY`" will have values composed of multiple lines.
-
-And a few examples that are _not _fields:
-
-<code>Age of Patient - 43       <em>(no colon)</em></code>
-
-<code>IIE  Frequency: 67 Hz     <em>(two spaces between IIE and Frequency)</em></code>
-
-<code>  Patient ID:  45         <em>(line starts with a space)</em></code>
-
-<code># of Visits: 4            <em>(line does not begin with a letter)</em></code>
-
-Field names are case insensitive, so `FREQUENCY` and `FreQueNCy` are considered the same name.
-
-In addition to all the fields derived from collected treatment data (i.e. `% Energy Set`, `Base Heart Rate`, etc.) you can define any custom fields you would like using the above convention, and these will be available for analysis in the Chart and Graph, in HL7 templates, and so forth. A common usage is to define custom fields in Patient Info—`Patient ID`, etc.—that required for interoperability with an installation's health records system.
-
-
-
-
 ## **Patient and Treatment Templates**
 
 There are certain fields that you may need to insert into the info areas for multiple patients or treatments, such as `Patient ID`, `Sex`, treatment `Anesthesia`, etc. Rather than enter the information manually each time, you can use GPD's flexible _template_ mechanism to define a common set of fields that can be inserted efficiently when you're editing patient or treatment info.
@@ -75,7 +20,7 @@ The template files are formatted in the [standard field syntax](#field-parsing),
 ```
 
 
-in this patient template, there are two bits of special functionality. In the value for the `Sex` field, there are multiple choices separated by a vertical bar "`|`". When you insert this field (as will be explained below), you'll be prompted to select one of the choices. The `Footer` field is handled specially: if it is inserted, the value of the field—here two lines of text (note that any lines after the first have to be indented)—will be placed at the bottom of the info area, after any information already in it.
+in this patient template, there are two bits of special functionality. In the value for the `Sex` field, there are multiple choices separated by a vertical bar "`|`". When you insert this field (as will be explained below), you'll be prompted to select one of the choices. The `Footer` field is handled specially: if it is inserted, the value of the field – here two lines of text (note that any lines after the first have to be indented) – will be placed at the bottom of the info area, after any information already in it.
 
 Here is an example treatment template:
 
@@ -236,13 +181,13 @@ By default, all are selected, but you can `Ctrl`-click and `Shift`-click with th
 ![alt_text](images/image12.png "image_tooltip")
 
 
-The Available Treatment Fields are gathered automatically from the textual info of the selected treatments (see [Database Fields](#database-fields) for more details). You can use the `→` button to add selected fields to the list on the right, which is what will be shown in the chart/graph. The buttons on the far right—`↑`, `↓`, and `X`—move the selected field(s) up, down, or remove them, respectively.
+The Available Treatment Fields are gathered automatically from the textual info of the selected treatments (see [Database Fields](#database-fields) for more details). You can use the `→` button to add selected fields to the list on the right, which is what will be shown in the chart/graph. The buttons on the far right – `↑`, `↓`, and `X` – move the selected field(s) up, down, or remove them, respectively.
 
 You can `Make` the current selected fields `Default` so that they'll be automatically loaded when you open this screen, you can `Load` the <code>Default<strong> </strong></code>field configuration, or you can manage named configurations by clicking <code>Save/Load Fields Configuration</code>. 
 
 Here you have a list of your saved configurations (`DEFAULT` is a special name used for the default configuration, and `PRINT` for the Printable Treatment Chart), and below it, a text field where you can type a new configuration name to save.
 
-Back to the Choose Treatment Fields screen—
+Back to the Choose Treatment Fields screen – 
 
 Once you click `Proceed`, the chart or graph will appear.
 
@@ -347,7 +292,7 @@ The `Treatment List/Chart` tab in Preferences allows certain configuration of th
 
 ## Exporting and Printing Treatment Reports
 
-GPD can export—individually, in batch, and automatically—PDF versions of the treatment printout, including the graph and the summary. It can also export treatment info (structured by the fields used) as a CSV file that you can import into Excel or other spreadsheets. Finally, graph traces can be exported in EDF format for further analysis.
+GPD can export – individually, in batch, and automatically – PDF versions of the treatment printout, including the graph and the summary. It can also export treatment info (structured by the fields used) as a CSV file that you can import into Excel or other spreadsheets. Finally, graph traces can be exported in EDF format for further analysis.
 
 The commands for manually exporting one or more treatments are found in the `File→Export` submenu in the Treatment List window.
 
@@ -586,14 +531,14 @@ It is a simple mapping from HL7 fields to their values. The segments should be g
 
 HL7 field specifications (ex. `QRD.7.1`) are separated from their values by a colon. Variable values [will be expanded](#bookmark=id.9maceua7sk04) as in patient and treatment templates. 
 
-At the top of the template you’ll notice two directive lines—a directive line begins with a hash mark ‘#’ followed by a command (i.e. `PROMPT` or `SET`), a variable name (here `PATIENT ID` and `COUNTRY CODE`), a `&lt;-` or `=`, and the “value” of the variable. What the value means depends on the directive:
+At the top of the template you’ll notice two directive lines – a directive line begins with a hash mark ‘#’ followed by a command (i.e. `PROMPT` or `SET`), a variable name (here `PATIENT ID` and `COUNTRY CODE`), a `&lt;-` or `=`, and the “value” of the variable. What the value means depends on the directive:
 
 
 
 *   For `PROMPT` commands, the value is the prompt that will be displayed to the user; it is the user’s typed response to the prompt that will be used as the variable’s value.
 *   For `SET` commands, the variable is set directly to the value with no user interaction.
 
-In either case, the variable can then be used both in the Patient Query Template—as above, where `QRD.8.1` is set to the patent ID that the user entered—and in the Patient Info Template, described below. Note that if no `PROMPT` directives are found in the Patient Query Template, GPD will prompt the user for a Patient ID and assign the response to the variable `PATIENT ID`.
+In either case, the variable can then be used both in the Patient Query Template – as above, where `QRD.8.1` is set to the patent ID that the user entered – and in the Patient Info Template, described below. Note that if no `PROMPT` directives are found in the Patient Query Template, GPD will prompt the user for a Patient ID and assign the response to the variable `PATIENT ID`.
 
 The variables available in the query template are
 
@@ -608,7 +553,7 @@ When a new patient is created via an HL7 query, the query response is saved as a
 
 #### Patient Info Template
 
-This is the flip side of the Patient Query Template—it specifies how the message returned by the EMR will be mapped to patient information in GPD.
+This is the flip side of the Patient Query Template – it specifies how the message returned by the EMR will be mapped to patient information in GPD.
 
 Here’s an example:
 
@@ -850,14 +795,14 @@ To insert a given marker, simply press the appropriate number key on the keyboar
 
 On the GPD Review Treatment screen, you can right click any point in the graph to insert or delete a marker. The text for these markers do not have to be one of the nine pre-defined types, but can be anything you type. Clicking one of the preset buttons will load the text and color for that preset.
 
-Note that you can only use markers when viewing a `GPDT` file—the `DAT` format does not support markers.
+Note that you can only use markers when viewing a `GPDT` file – the `DAT` format does not support markers.
 
 
 
 
 ## Finalizing Treatments
 
-Most often, you will want to save the results of your treatment in some external format—a PDF report or HL7 message—for integration into an EMR or archival. A treatment that has been successfully exported is said to be _finalized_, and if all the treatments of a given patient have been finalized, then that patient is said to be finalized as well. GPD provides a few mechanisms to mark treatments as finalized, and to spot treatments and patients that have not yet been finalized.
+Most often, you will want to save the results of your treatment in some external format – a PDF report or HL7 message – for integration into an EMR or archival. A treatment that has been successfully exported is said to be _finalized_, and if all the treatments of a given patient have been finalized, then that patient is said to be finalized as well. GPD provides a few mechanisms to mark treatments as finalized, and to spot treatments and patients that have not yet been finalized.
 
 
 ### Preferences
@@ -939,12 +884,12 @@ Only those treatments that occurred within the chosen date range will be conside
 
 Each of the patient hashes has all of the fields found in the patient info, for instance `PATIENT ID`, `DOB`, `REFERRING PHYSICIAN`, etc., as well as two other special keys: `numTreatments`, which contains the number of treatments for that patient in the chosen date range; and `treatments`, which is a sequence of treatment hashes.
 
-Each treatment hash has all of the fields found in the treatment info—`% ENERGY SET`, `EEG ENDPOINT`, etc.—as well as `TREATMENT DATE`.
+Each treatment hash has all of the fields found in the treatment info – `% ENERGY SET`, `EEG ENDPOINT`, etc. – as well as `TREATMENT DATE`.
 
 
 ### Report Template
 
-In the Preferences window `Templates` tab is a button to edit the `Patient Summary` template. The template is in [FreeMarker](https://freemarker.apache.org/docs/index.html) FTL format—FreeMarker is a powerful but complex templating engine that can be massaged into doing almost anything you need, but explaining its usage is far outside the scope of this manual. I'll give a relatively straightforward example below, and for any particular reporting needs you may have, please contact us at <code>[GPD@elektrika-inc.com](mailto:GPD@elektrika-inc.com)</code>.
+In the Preferences window `Templates` tab is a button to edit the `Patient Summary` template. The template is in [FreeMarker](https://freemarker.apache.org/docs/index.html) FTL format – FreeMarker is a powerful but complex templating engine that can be massaged into doing almost anything you need, but explaining its usage is far outside the scope of this manual. I'll give a relatively straightforward example below, and for any particular reporting needs you may have, please contact us at <code>[GPD@elektrika-inc.com](mailto:GPD@elektrika-inc.com)</code>.
 
 In reading the below template, note that variables are referenced using the same `${VARIABLE}` syntax as in GPD patient and treatment templates, and that keys of the patient and treatment hashes are referenced as <code>${patient["<em>FIELD</em>"]}</code> and <code>${treatment["<em>FIELD</em>"]}</code> respectively. Alternatively, if the <code><em>FIELD </em></code>name doesn't contain any spaces or punctuation, you can reference it as <code>${patient.<em>FIELD</em>}</code> and <code>${treatment.<em>FIELD</em>}</code> (as is done in the example below with <code>${patient.numTreatments}</code>).
 
