@@ -1,4 +1,4 @@
-* [Introduction](Home)
+* [Introduction (Home)](Home)
 * [List of Guides](List-of-Guides)
 * [Getting Started](Getting-Started)
 * [Configuration and Deployment](Configuration-and-Deployment)
