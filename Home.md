@@ -17,9 +17,27 @@ For a more thorough overview of GPD's features, see the online [Features page].
 
 ## Download and Installation
 
-GPD runs on Windows computers from XP onward, and is available online:
+GPD runs on Windows computers from XP onward.
 
-  https://www.elektrika-inc.com/GPD/Download
+### Complete Distribution
+
+The software is distributed as a ZIP file. Simply unpack it wherever you prefer, and run
+GPD.exe to start the program. It is recommended to run an auto-update (see below) after
+installing the main distribution, as sometimes the most recent changes are distributed
+only as an update.
+
+Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
+
+### Update
+
+If you have already installed the program, you can update it by running the auto-updater.
+To access it,
+
+ `Help` menu →`About…`→`Check for Update`
+
+**Note**: the auto-update system changed in version 5.4.4, so if you're updating from an
+earlier version, you'll need to update twice – once to get to 5.4.4, and once to go from
+there to the latest version.
 
 You'll need to enter license information the first time you run the program. Thymatron
 users can get a license from their distributor at no cost; or for provisional use, you may
