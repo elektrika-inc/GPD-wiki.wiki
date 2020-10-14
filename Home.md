@@ -4,6 +4,13 @@
 
 **Real-Time Monitoring and Electronic Records System for Thymatron ECT Devices**
 
+### On this Page
+
+* [Introduction](#introduction)
+* [Download and Installation](#download-and-installation)
+* [Organization of This Wiki](#organization-of-this-wiki)
+* [Getting Help](#getting-help)
+
 ## Introduction
 
 GPD is a program that works with Thymatron ECT devices to provide users with a modern
@@ -22,7 +29,7 @@ GPD runs on Windows computers from XP onward.
 ### Complete Distribution
 
 The software is distributed as a ZIP file. Simply unpack it wherever you prefer, and run
-GPD.exe to start the program. It is recommended to run an auto-update (see below) after
+`GPD.exe` to start the program. It is recommended to run an auto-update (see below) after
 installing the main distribution, as sometimes the most recent changes are distributed
 only as an update.
 
