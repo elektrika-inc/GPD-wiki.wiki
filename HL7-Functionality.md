@@ -15,7 +15,6 @@
   * [Treatment Report (MLLP over TCP/IP)](#treatment-report-mllp-over-tcpip)
   * [Treatment Report (Filesystem)](#treatment-report-filesystem)
 
-
 ## Overview
 
 GPD provides two aspects of HL7 integration:
