@@ -12,3 +12,4 @@
 * [Patient Summary Reports](Patient-Summary-Reports)
 * [Preferences](Preferences)
 * [Keyboard Shortcuts](Keyboard-Shortcuts)
+* [Additional Thanks](Additional-Thanks)

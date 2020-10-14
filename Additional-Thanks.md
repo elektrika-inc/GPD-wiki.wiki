@@ -1,0 +1,21 @@
+<!-- Additional Thanks -->
+
+**Nils Freundlieb**  *[Dr.med., Universitätsklinikum Hamburg-Eppendorf]*
+
+Provided the principal impetus for program development, and valuable insight into both
+clinical research methodologies and program usability.
+
+----
+
+**Ralf Berninger**  *[FBI Medizintechnik GmbH]*
+
+Facilitated development through his deep experience in and advocacy of the practice of ECT/EKT.
+
+----
+
+**Hideto Hirasawa**	*[Ph.D., M.D., President, Kohden Medical Co., Ltd]*  and\
+**Daisuke Kikuchi**	*[formerly of Kohden Medical Co., Ltd]*
+
+Performed extensive testing and provided detailed and informative program reports,
+particularly with regards to ensuring correct handling of multi-byte character sets.
+
