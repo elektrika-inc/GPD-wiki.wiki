@@ -21,7 +21,7 @@ HTML).
 The model is based on *hashes*, that map a key to a value. The hierarchy of hashes is
 presented in this diagram:
 
-![Patient Report Data Model](images/patient-report-data-model.png)
+![Patient Report Data Model](images/patient-report-data-model.svg)
 
 When you invoke the command to generate a patient summary report (in the Patient List,
 `File `menu→`Generate Patient Summary Report…`), you will be presented with a dialog to
