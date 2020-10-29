@@ -29,9 +29,11 @@ GPD runs on Windows computers from XP onward.
 ### Complete Distribution
 
 The software is distributed as a ZIP file. Simply unpack it wherever you prefer, and run
-`GPD.exe` to start the program. It is recommended to run an auto-update (see below) after
-installing the main distribution, as sometimes the most recent changes are distributed
-only as an update.
+`GPD.exe` to start the program.
+
+> It is recommended that you run an auto-update (see below) after
+> installing the main distribution, as sometimes the most recent changes are distributed
+> only as an update.
 
 Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
 
