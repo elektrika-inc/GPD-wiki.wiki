@@ -65,6 +65,13 @@ steps:
 
    and GPD will expand `${USERNAME}` into the value of the` %USERNAME%` Windows
    environment variable.
+   
+   You will generally want to uncomment the line
+   
+       auto-create-username = ${USERNAME}
+       
+   so that when a user runs GPD for the first time, a GPD account with the same username
+   as the current Windows account will be automatically created.
 
 5. Edit `database.config` and `gui-config.xml` to make any changes desired for your
    environment (more info on these files given in the following sections).
