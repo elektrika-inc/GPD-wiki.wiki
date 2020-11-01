@@ -74,6 +74,9 @@ In its default configuration, GPD will begin monitoring as soon as the window is
 Once your collect baseline on the Thymatron, it will begin transmitting real-time data via
 its RS232 serial connection.
 
+> If you have more than one serial port on your computer, you may need to select the
+> appropriate port using the *Collection* menu → *COM Port* combo.
+
 You can show or hide channels, and change each channel's vertical scale, using the
 controls on the left of the window. The horizontal scale is controlled by the combobox on
 the bottom left. The time (in seconds) is displayed at the bottom of the graph, and the
