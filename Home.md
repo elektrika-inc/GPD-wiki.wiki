@@ -24,7 +24,7 @@ For a more thorough overview of GPD's features, see the online [Features page].
 
 ## Download and Installation
 
-GPD runs on Windows computers from XP onward.
+GPD runs on Windows computers from XP onward, including 7, 8, 8.1, and 10, on both 32- and 64-bit processors.
 
 ### Complete Distribution
 
