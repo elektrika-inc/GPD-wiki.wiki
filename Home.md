@@ -48,15 +48,6 @@ To access it,
 earlier version, you'll need to update twice – once to get to 5.4.4, and once to go from
 there to the latest version.
 
-You'll need to enter license information the first time you run the program. Thymatron
-users can get a license from their distributor at no cost; or for provisional use, you may
-enter the license information below:
-
-```
-License Text: GPD User
- License Key: kCHxYvYQ7YgsfO+yMcVU7EFTZwk=
-```
-
 ## Organization of This Wiki
 
 Rather than documenting the program screen-by-screen, this wiki is organized into

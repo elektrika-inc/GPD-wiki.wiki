@@ -12,14 +12,23 @@
 
 ## Starting Up
 
+You'll need to generate license information the first time you run the program. Enter the
+name of the user or institution in the `License Name` field, and then click `Generate
+Key`. The `License Key` field will be filled in, and then click `Validate License` to
+proceed to the Login window.
+
 After you enter your license information, you'll be presented with the Login window:
 
 ![Login Window](images/login.png)
 
 
-## Create User Account
+## Initial User Account
 
-The first thing to do is create a user account:
+By default GPD will create a user with the same username as your Windows login, with a
+blank password (*not* your Windows password). You can either use this account as-is, or
+proceed below to create a custom GPD account or change your password.
+
+To create a user account:
 
 1. Click *Create/Manage Users* (no password is needed by default). The Manage Users window
    will appear:
