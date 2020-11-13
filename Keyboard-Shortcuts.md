@@ -11,6 +11,7 @@
 ### Patient List
                          
 <table>
+<tr><td><code>  Ctrl+O     </code></td><td> Open Patient by ID                         </td></tr>
 <tr><td><code>  Ctrl+E     </code></td><td> View selected patient's treatments         </td></tr>
 <tr><td><code>  Ctrl+W     </code></td><td> Logout                                     </td></tr>
 <tr><td><code>  Ctrl+Q     </code></td><td> Quit Program                               </td></tr>
