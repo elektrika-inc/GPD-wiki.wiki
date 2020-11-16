@@ -54,7 +54,7 @@ The HL7 tab in program preferences controls GPD’s interface with an EMR system
 
       If this box is checked, when reading a query response from the server, GPD will stop
       reading from and close the socket after it encounters the first MLLP end marker
-      `&lt;0x1C>`. If unchecked, GPD will continue to receive data until the server closes
+      `<0x1C>`. If unchecked, GPD will continue to receive data until the server closes
       the socket. This option generally should be enabled.
 
 + **Drop Folder**
@@ -73,7 +73,11 @@ The HL7 tab in program preferences controls GPD’s interface with an EMR system
 
 + **Save message to drop folder**
 
-  Save the generated HL7 message to the chosen drop folder.
+  Save the generated HL7 message to the chosen drop folder. The filename will be the same
+  as that of automatically generated treatment reports, except that they will end in
+  `-HL7.txt` rather than `.pdf`. See the documentation for *Save Treatment Report PDF
+  after collection* in [Customizing PDF Treatment Reports](Customizing-PDF-Treatment-Reports)
+  for details.
 
 + **Send message via MLLP**
 
@@ -346,6 +350,3 @@ the socket without reading an acknowledgement.
 
 GPD writes the bytes of the treatment report message to the file in standard HL7 format
 with carriage returns (`0x0D`) at the end of each segment.
-
-
-

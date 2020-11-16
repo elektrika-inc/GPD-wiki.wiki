@@ -31,7 +31,17 @@ options found on the `Export/Printing` tab in Preferences.
 
   If checked, a PDF report will be generated and saved automatically after a treatment is
   collected in the Monitoring screen. Use the `Choose Dir` button to select the directory
-  where these PDF files will be saved.
+  where these PDF files will be saved. Use the `Filename` button to set the filename
+  template that will be used to name auto-saved reports. The filename template can refer
+  to any fields of the treatment or patient using standard [variable syntax], along with a
+  few additional variables:
+  
+  `TIMESTAMP` — the date and time of the treatment in `yyyyMMddHHmmss` format
+  
+  `DATESTAMP` — the date of the treatment in `yyyyMMdd` format
+  
+  The default filename template is `${PATIENT ID}-${TIMESTAMP}` which would, for example,
+  generate a report filename like `5927482-20201015172311.pdf`.
 
 - **Save Text Summary Along with PDF**
 
@@ -109,3 +119,6 @@ options found on the `Export/Printing` tab in Preferences.
   When exporting to PDF, you can use either both the `DAT` and the `GPDT` files to generate
   graphs, or only the `GPDT` file. Check this option to use only the `GPDT`.
 
+<!-- References -->
+
+[variable syntax]: Patient-and-Treatment-Templates#variable-syntax

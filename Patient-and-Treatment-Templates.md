@@ -54,7 +54,7 @@ Anesthesia: ${PREVIOUS.ANESTHESIA:(none)}
 
 There are a few additional points to note here. First, you see _variable_ syntax: the name
 of a different field enclosed in `${ }` with a default value given after the colon, i.e.
-`${VARIABLE:&lt;default value>}`. When you insert a template field, that variable will be
+`${VARIABLE:<default value>}`. When you insert a template field, that variable will be
 replaced by the value of the referenced field, or the default value if the field doesn't
 exist. In this case, if you insert the Patient field into a treatment text area,
 `${PATIENT ID:}` will be replaced by the Patient ID of the Patient that the treatment
