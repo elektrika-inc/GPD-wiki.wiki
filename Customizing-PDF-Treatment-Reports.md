@@ -54,6 +54,13 @@ options found on the `Export/Printing` tab in Preferences.
   If checked, after each treatment collection, the treatment chart and/or report will be
   printed, respectively.
 
+- **Use Custom Print Command**
+
+  Normally GPD will print PDFs using the default system print command. However, you can
+  specific a custom print command-line by checking this box and clicking `Edit` to input
+  your custom print command. When inputting your command, use `"${PDF}"` to specify where
+  the path to the PDF file should appear in the command line.
+
 - **Edit PDF Header Text**
 
   By default at the top of generated PDFs is a simple summary line containing the patient's
