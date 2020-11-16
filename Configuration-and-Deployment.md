@@ -9,6 +9,7 @@
 * [SQL Database Configuration](#sql-database-configuration)
   * [Commentary on GPD's SQL Code](#commentary-on-gpds-sql-code)
 * [Customizing the UI](#customizing-the-ui)
+* [Other Configuration](#other-configuration)
 
 ## Single-User Usage
 
@@ -270,3 +271,21 @@ Resulting button bars:
  ![Treatment List Button Bar](images/treatment-button-bar.png)
 
  ![Patient List Button Bar](images/patient-button-bar.png)
+
+
+### Other Configuration
+
+#### `clear-patient-database-on-shutdown`
+
+If true, GPD will delete *all* patient data and treatments when the progarm is shut down.
+This may be useful for some institutions with specific patient data retention policies.
+
+Default: `clear-patient-database-on-shutdown = false`
+
+#### `restrict-preference-access`
+
+If true, access to the Preferences dialog from the Login window will require entering the
+admin password. Also, the menu items to access Preferences from the Treatment and Patient Lists
+are removed.
+
+Default: `restrict-preference-access = false`
