@@ -60,6 +60,15 @@ options found on the `Export/Printing` tab in Preferences.
   specific a custom print command-line by checking this box and clicking `Edit` to input
   your custom print command. When inputting your command, use `"${PDF}"` to specify where
   the path to the PDF file should appear in the command line.
+  
+  If you want to print without user interaction to a specific printer, we have had success
+  using [Foxit Reader] (which, unlike Adobe Reader DC, has documented command-line support
+  for background printing). Once you install Foxit Reader, use this custom print command:
+  
+      "C:\Program Files (x86)\Foxit Software\Foxit Reader\FoxitReader.exe" /t "${PDF}" "<printer name>"
+      
+  where `<printer name>` should be replaced with the full name of the chosen printer as it
+  appears in Windows Settings/Control Panel.
 
 - **Edit PDF Header Text**
 
@@ -70,6 +79,9 @@ options found on the `Export/Printing` tab in Preferences.
   
       Report for ${PATIENT NAME}, ID: ${PATIENT ID}
       Treatment collection date: ${TREATMENT DATE}
+      
+  If you do not set a custom PDF header, GPD will use the value of the *Treatment Window
+  Title* preference. 
 
 - **Custom PDF Treatment Summary / Edit Summary Template**
 
@@ -126,6 +138,8 @@ options found on the `Export/Printing` tab in Preferences.
   When exporting to PDF, you can use either both the `DAT` and the `GPDT` files to generate
   graphs, or only the `GPDT` file. Check this option to use only the `GPDT`.
 
+
 <!-- References -->
 
 [variable syntax]: Patient-and-Treatment-Templates#variable-syntax
+[Foxit Reader]: https://www.foxitsoftware.com/pdf-reader/
