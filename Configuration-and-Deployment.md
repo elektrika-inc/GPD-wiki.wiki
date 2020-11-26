@@ -92,11 +92,23 @@ files.
 ## Updating
 
 The ZIP distribution may be unpacked directly over an existing installation directory – no
-configuration information will be lost.
+configuration information will be lost, *unless* you have modified some of the default
+files in the `dbconf` folder — in this case, you should backup `dbconf` and restore it
+after unpacking the ZIP.
 
 Alternatively, you can update GPD in-place by viewing the About dialog (`Help`
 Menu→`About`…) and clicking `Check for Update`. If an update is found, you can choose to
 download and install it automatically.
+
+> The automatic update makes network connections to retrieve update files. If you're
+> in a firewalled environment, you'll need to whitelist certain domains:
+> ```
+> *.box.com
+> *.box.net
+> *.boxcdn.net
+> *.boxcloud.com
+> *.boxrelay.com
+> ```
 
 If you don’t have write access to the GPD directory, you can request that the updater run
 with Administrator privileges by checking the “Run updater with elevated privileges (UAC)”
