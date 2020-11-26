@@ -3,7 +3,7 @@
 ### On this Page
 
 * [Starting Up](#starting-up)
-* [Create User Account](#create-user-account)
+* [Initial User Account](#initial-user-account)
 * [Patient List](#patient-list)
 * [Treatment List](#treatment-list)
 * [Monitoring Window](#monitoring-window)

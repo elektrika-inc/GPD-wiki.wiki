@@ -285,7 +285,9 @@ Default: `clear-patient-database-on-shutdown = false`
 #### `restrict-preference-access`
 
 If true, access to the Preferences dialog from the Login window will require entering the
-admin password. Also, the menu items to access Preferences from the Treatment and Patient Lists
-are removed.
+admin password. Also, the menu items to access Preferences from the Treatment and Patient
+Lists are removed. Note that for this setting to be effective, you'll need to set an admin
+password in the Manage Users dialog (Login Window → Create/Manage Users → (type password)
+→ Set Admin Password).
 
 Default: `restrict-preference-access = false`
