@@ -138,6 +138,13 @@ options found on the `Export/Printing` tab in Preferences.
   When exporting to PDF, you can use either both the `DAT` and the `GPDT` files to generate
   graphs, or only the `GPDT` file. Check this option to use only the `GPDT`.
 
+- **Show grid in trace graph**
+
+  If checked, a dot-and-line grid will be shown beneath the graph traces in exported PDF
+  treatment reports, mimicking the appearance of the thermal paper used in Thymatron
+  devices. Note, however, that checking this option will increase the size of an exported
+  file by approximately 2x, because each grid marker must be represented in the resulting
+  PDF.
 
 <!-- References -->
 
