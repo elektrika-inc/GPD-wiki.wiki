@@ -26,6 +26,13 @@ fields into database records.
 
 ---
 
+### [Patient Management](Patient-Management)
+
+Describes the options available for configuring how new patients are created and how
+patient IDs are represented in the database.
+
+---
+
 ### [Analysis](Analysis)
 
 GPD allows you to see relevant information from multiple treatments in a chart (table) or

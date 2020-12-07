@@ -1,0 +1,83 @@
+<!-- Patient Management -->
+
+## Patient Info Preferences
+
+The *Patient Info* tab of the [Preferences](Preferences) dialog has a number of options
+for configuring what information new patients should have, and how patient IDs will be
+represented in GPD.
+
+<img src="images/patient-info-prefs.png">
+
+### Patient ID Field Name
+
+The name of the database field used to represent a patient's unique ID can vary from
+institution to institution (it could be `PATIENT ID` or `PID`, or perhaps `Patienten ID`
+or `患者ID`). This ID field is used in a number of places in GPD — when creating a new
+patient, opening a patient's record by ID, and exporting files — and the field name you
+enter here will be used in these cases.
+
+### Show patient name even if blank
+
+By default, a patient's name is shown at the top of the Patient Info area in the Patient List,
+even if the name is blank. By checking this preference, blank names will not be displayed.
+Even You can still manually enter a patient name by typing in 
+
+<code>NAME: <em>&lt;patient name&gt;</em></code> 
+
+at the top of the info area.
+
+### Prompt for patient name when creating a new patient
+
+If checked, when you create a new patient manually (rather than by issuing an HL7 query), you
+will be prompted to enter a name.
+
+### Prompt for patient ID when creating a new patient
+
+If checked, when you create a new patient manually (rather than by issuing an HL7 query), you
+will be prompted to enter the patient's ID. If the below barcode scanner fixup options are
+enabled, then the value typed will be modified to correct artifacts from barcode scanning.
+
+### Perform barcode scanner fixups on Patient ID
+
+In certain situations, patient barcode scanners may input a scanned patient ID in a format
+different from how you want the ID to be processed by GPD. By checking this option and
+editing the replacement table (see below), you can transform the text entered by the scanner
+into a more suitable format.
+
+#### Replacement Table Format
+
+Each line that's not blank and doesn't begin with a `#` will be treated as a regular
+expression [Pattern] and replacement string, separated by a ` -> ` (note the spaces around the
+arrow!). Each replacement will be performed on entered patient IDs, whether prompted because
+of the *Prompt for patient ID when creating a new patient* preference, or because of a
+`PROMPT` directive in an HL7 [Query Template](HL7-Functionality#patient-query-template) that
+specifies the Patient ID field. Searching is case-sensitive (but can be controlled via Pattern
+flags). Spaces are *not* trimmed off of each line, allowing the replacement string to have
+trailing spaces so that it can, for instance, match the length of the search pattern. To
+delete a certain pattern, just leave the replacement string blank.
+
+Some examples:
+
+* Your barcode scanner inserts an "A" at the start of the patient ID string and you want
+  to remove it:
+  
+  Replacement line (note that there is a space after the arrow `->`): `^A -> `
+  
+  So a scanned ID `A3490872394` would be transformed to `3490872394`.
+
+* The scanner inserts a string of extraneous `=` and `+` after the patient ID:
+
+  Replacement line: `[=\+]+$ -> `
+  
+  In this case, `34234324==+===+` would result in `34234324`.
+
+* The scanner surrounds the actual patient ID in vertical bars, for instance `|1X234Y56Z|` and
+  you want to keep only the inner text:
+  
+  Replacement line: `^\|(.+)\|$ -> $1`
+  
+  Thus, `|1X234Y56Z|` is transformed to `1X234Y56Z`.
+
+[Pattern]: https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html
+
+<!-- :maxLineLen=94: -->

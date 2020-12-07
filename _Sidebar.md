@@ -4,6 +4,7 @@
 * [Configuration and Deployment](Configuration-and-Deployment)
 * [Database Fields](Database-Fields)
 * [Patient and Treatment Templates](Patient-and-Treatment-Templates)
+* [Patient Management](Patient-Management)
 * [Analysis](Analysis)
 * [Customizing PDF Treatment Reports](Customizing-PDF-Treatment-Reports)
 * [HL7 Functionality](HL7-Functionality)
