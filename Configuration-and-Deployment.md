@@ -10,6 +10,7 @@
   * [Commentary on GPD's SQL Code](#commentary-on-gpds-sql-code)
 * [Customizing the UI](#customizing-the-ui)
 * [Other Configuration](#other-configuration)
+* [Note on Data Privacy and Security](#note-on-data-privacy-and-security)
 
 ## Single-User Usage
 
@@ -303,3 +304,29 @@ password in the Manage Users dialog (Login Window → Create/Manage Users → (t
 → Set Admin Password).
 
 Default: `restrict-preference-access = false`
+
+
+## Note on Data Privacy and Security
+
+Many institutions have requirements for data security and patient privacy, and these
+requirements are often expressed through a questionnaire for software vendors to complete.
+Such questionnaires usually presume that the software is web-based or remote, and that
+patient data is kept on the vendors' systems for some period of time. Thus it is crucial
+that the vendors implement effective policies for data protection, segregation, etc.
+
+Generally, however, these concerns do not apply to GPD: because GPD collects data from the
+Thymatron in real-time via an RS232 interface, it is a desktop application, running on a
+PC within the institutional network. By default GPD stores patient and treatment data in a
+local filesystem database, so access to data is controlled by existing Windows filesystem
+permissions and policies. GPD can be configured to use a network database, but this
+database too would be part of the institution's IT system, and thus usual DB-specific
+access controls would apply.
+
+In summary:
+
+* GPD does not store any data outside of the institution's own computing infrastructure.
+
+* GPD does not implement any application-specific security or access protocols, but rather
+  integrates its data storage into existing filesystem and database security structures.
+
+* Thus, GPD does not introduce any security or privacy concerns.
