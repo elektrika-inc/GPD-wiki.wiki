@@ -67,6 +67,24 @@ The HL7 tab in program preferences controls GPD’s interface with an EMR system
   new patient, you will be able to choose between using an HL7 query and entering the name
   and ID manually.
 
++ **Save PDF to drop folder when manually generating HL7 message**
+
+  If checked, when you manually generate an HL7 message from the Treatment List, using the
+  `File→HL7→Save Treatment to Drop Folder` or `Send Treatment via MLLP` menu items, a
+  copy of the treatment report PDF will be placed in the HL7 Drop Folder.
+  
+  > Note that this option only has an effect if the generated HL7 message references
+  > the PDF report using one of the <code>${PDF <em>XXX</em>}</code> variables.
+  
+  The filename of the PDF will be generated according to `Filename` template set in the
+  `Export/Printing` tab
+  
+  <img src="images/filename-template-button.png">
+  
+  (See the *Save Treatment Report PDF after collection* preference in [Customizing PDF
+  Treatment Reports](Customizing-PDF-Treatment-Reports) for details about the filename
+  template).
+
 + **Generate HL7 message after treatment**
 
   Automatically generate an HL7 message after treatment data is collected.
