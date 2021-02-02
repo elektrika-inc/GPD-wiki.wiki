@@ -19,3 +19,10 @@ Facilitated development through his deep experience in and advocacy of the pract
 Performed extensive testing and provided detailed and informative program reports,
 particularly with regards to ensuring correct handling of multi-byte character sets.
 
+----
+
+**Anil Menariya** and **David Hall** *[Epworth HealthCare]*
+
+Were instrumental in getting GPD's HL7 and MSSQL support off the ground, and working
+through the early bugs.
+
