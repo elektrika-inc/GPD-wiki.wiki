@@ -337,6 +337,7 @@ Variable Name  | Corresponding Preference
 `%TIMEOUT%`    |  Network timeout (in seconds)
 `%HALF CLOSE%` |  Half-close socket when sending query (true or false)
 `%MLLP CLOSE%` |  Close socket after MLLP reply (true or false)
+`%MLLP END EXTRA TIMEOUT%` | If `%MLLP CLOSE%` is true, wait this number of **milliseconds**<br>for extra data even after an MLLP block end marker is found<br>(the default value is 350 ms)
 
 An example of setting connection preferences:
 
@@ -349,7 +350,8 @@ An example of setting connection preferences:
 
 ### Patient Query (MLLP over TCP/IP)
 
-GPD opens a TCP/IP socket connection to the specified IP address and port and sends the query message in MLLP-block format:
+GPD opens a TCP/IP socket connection to the specified IP address and port and sends the
+query message in MLLP-block format:
 
  `<0x0B>HL7-MESSAGE<0X1C><0X0D>`
 
@@ -368,3 +370,5 @@ the socket without reading an acknowledgement.
 
 GPD writes the bytes of the treatment report message to the file in standard HL7 format
 with carriage returns (`0x0D`) at the end of each segment.
+
+<!-- :wrap=soft:maxLineLen=90: -->
