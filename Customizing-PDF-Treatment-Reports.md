@@ -107,24 +107,24 @@ An example:
     Thymatron System IV S/N: ${Thymatron System IV S/N}
     Treatment Date: ${TREATMENT DATE}
     Program Selected: ${Program Selected}
-    % Energy Set:                    ${% Energy Set}
-    Charge Delivered:                  ${Charge Delivered}
-    Current:                         ${Current}
-    Stimulus Duration:                 ${Stimulus Duration}
-    Frequency:                       ${Frequency}
-    Pulse Width:                     ${Pulse Width}
-    Static Impedance:                  ${Static Impedance}
-    Dynamic Impedance:                 ${Dynamic Impedance}
-    EEG Endpoint:                    ${EEG Endpoint}
-    EMG Endpoint:                    ${EMG Endpoint}
-    Base Heart Rate:                   ${Base Heart Rate}
-    Peak Heart Rate:                   ${Peak Heart Rate}
-    Average Seizure Energy Index:          ${Average Seizure Energy Index}
-    Postictal Suppression Index:           ${Postictal Suppression Index}
+    % Energy Set:                        ${% Energy Set}
+    Charge Delivered:                    ${Charge Delivered}
+    Current:                             ${Current}
+    Stimulus Duration:                   ${Stimulus Duration}
+    Frequency:                           ${Frequency}
+    Pulse Width:                         ${Pulse Width}
+    Static Impedance:                    ${Static Impedance}
+    Dynamic Impedance:                   ${Dynamic Impedance}
+    EEG Endpoint:                        ${EEG Endpoint}
+    EMG Endpoint:                        ${EMG Endpoint}
+    Base Heart Rate:                     ${Base Heart Rate}
+    Peak Heart Rate:                     ${Peak Heart Rate}
+    Average Seizure Energy Index:        ${Average Seizure Energy Index}
+    Postictal Suppression Index:         ${Postictal Suppression Index}
     Maximum Sustained Power:             ${Maximum Sustained Power}
-    Maximum Sustained Coherence:           ${Maximum Sustained Coherence}
+    Maximum Sustained Coherence:         ${Maximum Sustained Coherence}
     Early Ictal Amplitude:               ${Early Ictal Amplitude}
-    Midictal Amplitude:                ${Midictal Amplitude}
+    Midictal Amplitude:                  ${Midictal Amplitude}
     Post-Ictal Amplitude:                ${Post-Ictal Amplitude}
 
 #### Align summary fields to units
