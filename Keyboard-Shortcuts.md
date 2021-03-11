@@ -24,18 +24,20 @@
 ### Treatment List
 
 <table>
-<tr><td><code> Ctrl+E       </code></td><td>    View treatment graph           </td></tr>
-<tr><td><code> Ctrl+W       </code></td><td>    Close Treatment List           </td></tr>
-<tr><td><code> Ctrl+F       </code></td><td>    Go to Search field             </td></tr>
-<tr><td><code> Ctrl+N       </code></td><td>    Collect new treatment          </td></tr>
-<tr><td><code> Ctrl+K       </code></td><td>    Mark treatment as finalized    </td></tr>
-<tr><td><code> Ctrl+Shift+K </code></td><td>    Unmark treatment as finalized  </td></tr>
-<tr><td><code> Ctrl+I       </code></td><td>    Edit Patient Info              </td></tr>
-<tr><td><code> Ctrl+R       </code></td><td>    Treatments chart               </td></tr>
-<tr><td><code> Ctrl+Shift+R </code></td><td>    Default Treatments chart       </td></tr>
-<tr><td><code> Ctrl+Shift+P </code></td><td>    Printable Treatments chart     </td></tr>
-<tr><td><code> Ctrl+G       </code></td><td>    Treatment graph                </td></tr>
-<tr><td><code> Ctrl+Alt+P   </code></td><td>    Preferences                    </td></tr>
+<tr><td><code> Ctrl+E       </code></td><td>  View treatment graph             </td></tr>
+<tr><td><code> Ctrl+W       </code></td><td>  Close Treatment List             </td></tr>
+<tr><td><code> Ctrl+F       </code></td><td>  Go to Search field               </td></tr>
+<tr><td><code> Ctrl+N       </code></td><td>  Collect new treatment            </td></tr>
+<tr><td><code> Ctrl+Shift+N </code></td><td>  New Empty Treatment              </td></tr>
+<tr><td><code> Ctrl+Shift+L </code></td><td>  Collect into Current Treatment   </td></tr>
+<tr><td><code> Ctrl+K       </code></td><td>  Mark treatment as finalized      </td></tr>
+<tr><td><code> Ctrl+Shift+K </code></td><td>  Unmark treatment as finalized    </td></tr>
+<tr><td><code> Ctrl+I       </code></td><td>  Edit Patient Info                </td></tr>
+<tr><td><code> Ctrl+R       </code></td><td>  Treatments chart                 </td></tr>
+<tr><td><code> Ctrl+Shift+R </code></td><td>  Default Treatments chart         </td></tr>
+<tr><td><code> Ctrl+Shift+P </code></td><td>  Printable Treatments chart       </td></tr>
+<tr><td><code> Ctrl+G       </code></td><td>  Treatment graph                  </td></tr>
+<tr><td><code> Ctrl+Alt+P   </code></td><td>  Preferences                      </td></tr>
 </table>
 
 ### Treatment Chart
