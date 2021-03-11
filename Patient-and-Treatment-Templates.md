@@ -19,7 +19,7 @@ editing patient or treatment info.
 ## Template File Format
 
 Patients and Treatments each has its own template file. These can be viewed or edited on
-the `Templates `tab of the Preferences screen.
+the `Templates` tab of the Preferences screen (see [Template Settings](#template-settings) below).
 
 The template files are formatted in the [standard field syntax](Database-Fields#field-parsing), with a
 few additional properties. We'll start with an example patient template, and then explain
@@ -142,8 +142,8 @@ program [Preferences](Preferences) screen.
 
 ![Template Preferences](images/template-prefs.png)
 
-Here you can edit the templates for patients, treatments, and patient summary reports, as
-well as set the following options:
+Here you can edit the templates for patients, treatments, and [patient summary
+reports](Patient-Summary-Reports), as well as set the following options:
 
 #### Insert Missing Template Fields in new Treatments and Patients
 

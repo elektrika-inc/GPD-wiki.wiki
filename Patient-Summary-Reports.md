@@ -46,12 +46,13 @@ Each treatment hash has all of the fields found in the treatment info – `% ENE
 
 ## Report Template
 
-In the Preferences window `Templates` tab is a button to edit the `Patient Summary`
-template. The template is in [FreeMarker](https://freemarker.apache.org/docs/index.html)
-FTL format – FreeMarker is a powerful but complex templating engine that can be massaged
-into doing almost anything you need, but explaining its usage is far outside the scope of
-this manual. I'll give a relatively straightforward example below, and for any particular
-reporting needs you may have, please contact us at GPD@elektrika-inc.com.
+In the Preferences window [`Templates` tab](Patient-and-Treatment-Templates#template-settings)
+is a button to edit the `Patient Summary` template. The template is in
+[FreeMarker](https://freemarker.apache.org/docs/index.html) FTL format – FreeMarker is a
+powerful but complex templating engine that can be massaged into doing almost anything you
+need, but explaining its usage is far outside the scope of this manual. I'll give a
+relatively straightforward example below, and for any particular reporting needs you may
+have, please contact us at GPD@elektrika-inc.com.
 
 In reading the below template, note that variables are referenced using the same
 `${VARIABLE}` syntax as in GPD patient and treatment templates, and that keys of the
