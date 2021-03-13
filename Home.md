@@ -24,7 +24,8 @@ For a more thorough overview of GPD's features, see the online [Features page].
 
 ## Download and Installation
 
-GPD runs on Windows computers from XP onward, including 7, 8, 8.1, and 10, on both 32- and 64-bit processors.
+GPD runs on Windows computers from XP onward, including 7, 8, 8.1, and 10, on both
+32-bit&nbsp;(x86) and 64-bit&nbsp;(x64) processors.
 
 ### Complete Distribution
 
@@ -32,9 +33,9 @@ The software is distributed as a ZIP file. Simply unpack it wherever you prefer,
 `GPD.exe` to start the program.
 
 ```
-|  It is recommended that you run an auto-update (see below) after   |
-|  installing the main distribution, as sometimes the most recent    |
-|  changes are distributed only as an update.                        |
+    It is recommended that you run an auto-update (see below) after
+    installing the main distribution, as sometimes the most recent 
+    changes are distributed only as an update.
 ```
 
 Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
@@ -44,7 +45,7 @@ Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupotur
 If you have already installed the program, you can update it by running the auto-updater.
 To access it,
 
- `Help` menu →`About…`→`Check for Update`
+ *Menu*:&emsp;`Help`→`About…`→`Check for Update`
 
 * **Note**: the auto-update system changed in version 5.4.4, so if you're updating from an
   earlier version, you'll need to update twice – once to get to 5.4.4, and once to go from
