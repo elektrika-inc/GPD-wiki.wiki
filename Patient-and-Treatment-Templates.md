@@ -69,9 +69,12 @@ treatment, or `(none)` if no previous anesthesia is available. If you reference 
 `${VARIABLE}` and don't provide a default, then if that variable isn't found a blank will
 be used as the default.
 
-Note also the special `@MULTILINE@` value given to the `Comments` field. This will cause
-a text box dialog to pop up, so the user can enter a large amount of text that will be
-saved as the field value.
+Note also the special `@MULTILINE@` value given to the `Comments` field. This will cause a
+text box dialog to pop up, so the user can enter a large amount of text that will be saved
+as the field value. There is another special value, `@PROMPT@`, that will cause the user
+to be prompted for a field value even if the [Prompt for value when inserting blank
+template fields](#prompt-for-value-when-inserting-blank-template-fields) is unchecked.
+
 
 It is generally a good idea to keep the field names in the Patient and Treatment templates
 distinct from each other, so that there's no confusion about the source of a field's
