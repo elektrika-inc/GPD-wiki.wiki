@@ -4,6 +4,8 @@
 
 * [Templates](#templates)
 * [Template File Format](#template-file-format)
+  * [Variable-Syntax](#variable-syntax)
+  * [Selectively Inserting Fields: @IF and @UNLESS](#selectively-inserting-fields-if-and-unless)
 * [Additional Variables](#additional-variables)
 * [Inserting Template Fields](#inserting-template-fields)
 * [Template Settings](#template-settings)
@@ -48,27 +50,72 @@ Here is an example treatment template:
 Electrode Placement: Bifrontal|Unilateral (R)|Unilateral (L)
 Patient: ${PATIENT ID:}
 Anesthesia: ${PREVIOUS.ANESTHESIA:(none)}
+Comments: @MULTILINE@
 ```
 
-#### Variable-Syntax
+### Variable-Syntax
 
-There are a few additional points to note here. First, you see _variable_ syntax: the name
+There are a few additional points to note here. First, you see *variable* syntax: the name
 of a different field enclosed in `${ }` with a default value given after the colon, i.e.
 `${VARIABLE:<default value>}`. When you insert a template field, that variable will be
 replaced by the value of the referenced field, or the default value if the field doesn't
 exist. In this case, if you insert the Patient field into a treatment text area,
 `${PATIENT ID:}` will be replaced by the Patient ID of the Patient that the treatment
 belongs to (in Treatment templates, you can refer to fields of the owning Patient), or
-else a blank (you will be prompted to enter a value). If the name of a variable begins
-with `PREVIOUS.` (note the period), then the value will be taken from the previous
-treatment or patient. In this case, `${PREVIOUS.ANESTHESIA:(none)}` will be replaced by
-the Anesthesia value from the last treatment, or `(none)` if no previous anesthesia is
-available. If you reference a `${VARIABLE}` and don't provide a default, then if that
-variable isn't found a blank will be used as the default.
+else a blank. If the name of a variable begins with `PREVIOUS.` (note the period), then
+the value will be taken from the previous treatment or patient. In this case,
+`${PREVIOUS.ANESTHESIA:(none)}` will be replaced by the Anesthesia value from the last
+treatment, or `(none)` if no previous anesthesia is available. If you reference a
+`${VARIABLE}` and don't provide a default, then if that variable isn't found a blank will
+be used as the default.
+
+Note also the special `@MULTILINE@` value given to the `Comments` field. This will cause
+a text box dialog to pop up, so the user can enter a large amount of text that will be
+saved as the field value.
 
 It is generally a good idea to keep the field names in the Patient and Treatment templates
 distinct from each other, so that there's no confusion about the source of a field's
 value.
+
+### Selectively Inserting Fields: @IF and @UNLESS
+
+There are times that you want to insert a field only if another field is present or not
+present (particularly when missing fields are being inserted automatically via the
+[*Insert Missing Template Fields in new Treatments and
+Patients*](#insert-missing-template-fields-in-new-treatments-and-patients) option).
+
+For this we have the `@IF()@` and `@UNLESS()@` constructs. If you prefix a field name in
+your template with `@IF(<other field name>)@`, the field will be inserted only if `<other
+field name>` is already in your patient/treatment info. Likewise, `@UNLESS(<other field
+name>)@` will cause a field to be considered only if `<other field name>` is *not* already
+in your patient/treatment info.
+
+An example will clarify their usage:
+
+```
+@UNLESS(% Energy Set)@ Pre-treatment Auth Code:
+
+@IF(% Energy Set)@ Seizure Quality: Good|Bad
+@IF(% Energy Set)@ Evaluation: @MULTILINE@
+```
+
+Here we see that the `% Energy Set` field is being used as a test to see if treatment data
+has already been collected – whenever the machine uploads a treatment report, the `%
+Energy Set` field is guaranteed to be present.
+
+So, given the above template, if you create a new empty treatment (`Treatment`→`New Empty
+Treatment`), the info area will not contain `% Energy Set` so GPD will prompt you for the
+`Pre-treatment Auth Code`. Then, collect treatment data (`Treatment`→`Collect into Current
+Treatment`) and once the report has been uploaded, GPD will see that `% Energy Set` is now
+in the treatment info, and prompt you for the `Seizure Quality` and `Evaluation` field
+values.
+
+**Warning About Spaces**
+
+After the second `@` of an `@IF` or `@UNLESS`, you can either use no space, or one space,
+but not two or more:
+
+&nbsp;&nbsp;&nbsp; ![Spacing Diagram](images/if-unless-spacing.png)
 
 
 ## Additional Variables
