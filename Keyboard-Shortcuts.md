@@ -30,6 +30,7 @@
 <tr><td><code> Ctrl+N       </code></td><td>  Collect new treatment            </td></tr>
 <tr><td><code> Ctrl+Shift+N </code></td><td>  New Empty Treatment              </td></tr>
 <tr><td><code> Ctrl+Shift+L </code></td><td>  Collect into Current Treatment   </td></tr>
+<tr><td><code> Ctrl+Shift+M </code></td><td>  Insert Monitoring Marker Info    </td></tr>
 <tr><td><code> Ctrl+K       </code></td><td>  Mark treatment as finalized      </td></tr>
 <tr><td><code> Ctrl+Shift+K </code></td><td>  Unmark treatment as finalized    </td></tr>
 <tr><td><code> Ctrl+I       </code></td><td>  Edit Patient Info                </td></tr>
