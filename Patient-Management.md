@@ -61,7 +61,7 @@ Some examples:
 * Your barcode scanner inserts an "A" at the start of the patient ID string and you want
   to remove it:
   
-  Replacement line (note that there is a space after the arrow `->`): `^A -> `
+  Replacement line (note that there is a space after the arrow `->`): <code>^A -&gt;&nbsp;</code>
   
   So a scanned ID `A3490872394` would be transformed to `3490872394`.
 
