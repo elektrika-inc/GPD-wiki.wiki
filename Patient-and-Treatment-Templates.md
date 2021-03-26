@@ -93,6 +93,10 @@ field name>` is already in your patient/treatment info. Likewise, `@UNLESS(<othe
 name>)@` will cause a field to be considered only if `<other field name>` is *not* already
 in your patient/treatment info.
 
+These constructs also support testing for values:  `@IF(<other field name> = <value>)@`.
+In this case, `<other field name>` has to be present *and* have the value specified by
+`<value>` for the annotated field to be considered. 
+
 An example will clarify their usage:
 
 ```
@@ -100,6 +104,8 @@ An example will clarify their usage:
 
 @IF(% Energy Set)@ Seizure Quality: Good|Bad
 @IF(% Energy Set)@ Evaluation: @MULTILINE@
+
+@IF(Seizure Quality = Good)@ Post-Treatment Validated: True
 ```
 
 Here we see that the `% Energy Set` field is being used as a test to see if treatment data
@@ -112,6 +118,10 @@ Treatment`), the info area will not contain `% Energy Set` so GPD will prompt yo
 Treatment`) and once the report has been uploaded, GPD will see that `% Energy Set` is now
 in the treatment info, and prompt you for the `Seizure Quality` and `Evaluation` field
 values.
+
+If the user selects `Good` as the value for `Seizure Quality`, then `Post-Treatment
+Validated: True` will be inserted into the treatment information; if the user selects
+`Bad`, no value will be inserted.
 
 **Warning About Spaces**
 
