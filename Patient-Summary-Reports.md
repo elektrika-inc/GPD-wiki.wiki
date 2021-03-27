@@ -4,6 +4,7 @@
 
 * [Overview](#overview)
 * [Data Model](#data-model)
+  * [`utils` object](#utils-object)
 * [Report Template](#report-template)
 
 ## Overview
@@ -32,8 +33,9 @@ choose the date range for the report:
 Only those treatments that occurred within the chosen date range will be considered when
 building the data model, and it is the start date and end date entered here that appear in
 the `startDate` and `endDate` keys of the root hash. The `totalTreatments` key contains
-the total number of treatments for all patients in the date range, and in the `treatments`
-key is a sequence of patient hashes.
+the total number of treatments for all patients in the date range, and in the `patients`
+key is a sequence of patient hashes. The `patientFieldNames` and `treatmentFieldNames`
+contain sequences of all the field names found in patients and treatments, respectively.
 
 Each of the patient hashes has all of the fields found in the patient info, for instance
 `PATIENT ID`, `DOB`, `REFERRING PHYSICIAN`, etc., as well as two other special keys:
@@ -42,6 +44,40 @@ date range; and `treatments`, which is a sequence of treatment hashes.
 
 Each treatment hash has all of the fields found in the treatment info – `% ENERGY SET`,
 `EEG ENDPOINT`, etc. – as well as `TREATMENT DATE`.
+
+### `utils` object
+
+The `utils` object provides convenience methods for formatting values in your template.
+Its methods, and examples of their usage, are given below.
+
+#### `stripUnit(val)`
+
+Strips off the unit from a value that includes a numerical part and a unit (i.e. most
+of the fields returned by the Thymatron).
+
+Example (assuming `treatment["CHARGE DELIVERED"]` has the value `309.7 mC`):
+
+```
+Charge Delivered: ${utils.stripUnit(treatment["CHARGE DELIVERED"])}
+``` 
+
+yields
+
+```
+Charge Delivered: 309.7
+``` 
+
+#### `escapeCsv(val)`
+
+Transforms a value for inclusion CSV column, enclosing it in double quotes, if required.
+If the value contains a comma, newline or double quote, then the value is returned
+enclosed in double quotes. Any double quote characters in the value are escaped with
+another double quote. If the value does not contain a comma, newline or double quote, then
+the value is returned unchanged.
+
+Example (assume `name` has the value `Smith, John`):
+
+`Name: ${utils.escapeCsv(name)}` yields `Name: "Smith, John"`.
 
 
 ## Report Template
