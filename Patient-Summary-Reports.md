@@ -3,8 +3,10 @@
 ### On this Page
 
 * [Overview](#overview)
+* [Running Templates](#running-templates)
 * [Data Model](#data-model)
   * [`utils` object](#utils-object)
+  * [Template Directives](#template-directives)
 * [Report Template](#report-template)
 
 ## Overview
@@ -16,6 +18,32 @@ and for each patient, a sequence of that patient's treatments. This model is fed
 template that can output a report in any textual format (principally plain-text, XML, or
 HTML).
 
+## Running Templates
+
+When you invoke the command to generate a patient summary report (in the Patient List,
+`File `menu→`Generate Patient Summary Report…`), the Patient Summary Templates dialog
+will be shown, where you manage and select the templates to run over your data.
+
+&nbsp;&nbsp;&nbsp;&nbsp;
+![Patient Summary Templates dialog](images/patient-summary-template-list.png)
+
+Here you can create `New` templates, `Edit` existing ones, and `Delete` ones you no
+longer need. You can also enter the file extension that will be used for generated
+output.
+
+Select the template(s) you want to run (note that you can hold down `Ctrl` and click on
+multiple templates, to run them all at the same time), and click the `Run Selected
+Template(s)` button. At that point, you will be presented with a dialog to
+choose the date range for the report:
+
+&nbsp;&nbsp;&nbsp;&nbsp;
+![Select Date Range Dialog](images/select-date-range.png)
+
+> Note that "All Time" means starting from 1900/01/01 and extending to the current
+> day, on the assumption that no treatments were performed before the year 1900...
+
+Choose the desired range, click `OK`, and a file chooser dialog will appear where you
+select the folder for the results of the template(s).
 
 ## Data Model
 
@@ -23,12 +51,6 @@ The model is based on *hashes*, that map a key to a value. The hierarchy of hash
 presented in this diagram:
 
 &nbsp;&nbsp; ![Patient Report Data Model](images/patient-report-data-model.png)
-
-When you invoke the command to generate a patient summary report (in the Patient List,
-`File `menu→`Generate Patient Summary Report…`), you will be presented with a dialog to
-choose the date range for the report:
-
-![Select Date Range Dialog](images/select-date-range.png)
 
 Only those treatments that occurred within the chosen date range will be considered when
 building the data model, and it is the start date and end date entered here that appear in
@@ -79,16 +101,36 @@ Example (assume `name` has the value `Smith, John`):
 
 `Name: ${utils.escapeCsv(name)}` yields `Name: "Smith, John"`.
 
+#### `timestamp()`
+
+Return a timestamp of the form `yyyyMMddHHmmss` (that is, year-month-day-hour-minute-second)
+representing the time that the report was run.
+
+Example:
+
+`Report run on ${utils.timestamp()}` yields `Report run on 20210327154511`.
+
+### Template Directives
+
+GPD makes certain "directives" available to provide advanced functionality in templates.
+
+#### `@outputTo`
+
+<!--    <@outputTo file="filename"> contents </@outputTo>     -->
+Syntax: <code>&lt;@outputTo file=&quot;<em>filename</em>&quot;&gt; <em>contents</em> &lt;/@outputTo&gt;</code>
+
+This directive writes the output of the *contents* within its tag to the file (relative
+to the chosen output folder) specified by *filename*. You can use `@outputTo` to have
+one template generate multiple output files, for instance one for each patient. See
+the [`@outputTo` template](#outputto-example) later in this document for an example.
 
 ## Report Template
 
-In the Preferences window [`Templates` tab](Patient-and-Treatment-Templates#template-settings)
-is a button to edit the `Patient Summary` template. The template is in
-[FreeMarker](https://freemarker.apache.org/docs/index.html) FTL format – FreeMarker is a
-powerful but complex templating engine that can be massaged into doing almost anything you
-need, but explaining its usage is far outside the scope of this manual. I'll give a
-relatively straightforward example below, and for any particular reporting needs you may
-have, please contact us at GPD@elektrika-inc.com.
+Templates are written in the [FreeMarker](https://freemarker.apache.org/docs/index.html)
+FTL format – FreeMarker is a powerful but complex templating engine that can be massaged
+into doing almost anything you need, but explaining its usage is far outside the scope of
+this manual. I'll give a relatively straightforward example below, and for any particular
+reporting needs you may have, please contact us at GPD@elektrika-inc.com.
 
 In reading the below template, note that variables are referenced using the same
 `${VARIABLE}` syntax as in GPD patient and treatment templates, and that keys of the
@@ -139,4 +181,30 @@ Patient ID: MILJ55M
     2020-05-29 14:49
     2020-05-30 13:11
     2020-06-02 10:54
+```
+
+### `@outputTo` Example
+
+This is a modification of the above template that, instead of writing each patient's
+treatment date/times to one file, creates a separate file for each patient, of the
+form <code>report-<em>patient_id</em>-<em>patient_counter</em>.txt</code>.
+
+```
+<#ftl output_format="plainText">
+
+== Patient Treatment Summary (${startDate} to ${endDate}) ==
+
+${totalTreatments} treatments were performed.
+
+<#list patients as patient>
+  <#assign patient_id = patient["PATIENT ID"]!"none">
+  <#assign patient_cntr = patient["PATIENT COUNTER"]>
+  <@outputTo file="report-${patient_id}-${patient_cntr}.txt">
+Patient ID: ${patient_id} [${patient.numTreatments} treatments]
+  Dates/Times:
+    <#list patient.treatments as treatment>
+    ${treatment["TREATMENT DATE"]}
+    </#list>
+  </@outputTo>
+</#list>
 ```
