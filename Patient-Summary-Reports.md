@@ -8,6 +8,8 @@
   * [`utils` object](#utils-object)
   * [Template Directives](#template-directives)
 * [Report Template](#report-template)
+  * [`@outputTo` Example](#outputto-example)
+  * [Convert to CSV Example](#convert-to-csv-example)
 
 ## Overview
 
@@ -207,4 +209,70 @@ Patient ID: ${patient_id} [${patient.numTreatments} treatments]
     </#list>
   </@outputTo>
 </#list>
+```
+
+### Convert to CSV Example
+
+This is a rather extended example showing how templates can be used to output multiple CSV
+files in one run, with optional filtering of fields (as below, one `patient-filtered`
+report is saved without the `PATIENT ID` field).
+
+```
+<#ftl output_format="plainText">
+
+<#-- Output macro -->
+<#macro output_csv_info fields items output_header=true output_items=true
+                        strip_units=true filterfields=[]>
+<#if output_header>
+  <#list fields as field>
+    <#if !filterfields?seq_contains(field)>
+      ${utils.escapeCsv(field)}<#sep>,</#sep><#t>
+    </#if>
+  </#list>
+
+</#if>
+<#if output_items>
+  <#list items as item>
+    <#list fields as field>
+      <#if !filterfields?seq_contains(field)>
+        <#local val = item[field]!"">
+        <#if val?length != 0>
+          <#if strip_units><#local val = utils.stripUnit(val)></#if>
+          <#local val = utils.escapeCsv(val)>
+        </#if>
+        ${val}<#sep>,</#sep><#t>
+      </#if>
+    </#list>
+  
+  </#list>
+</#if>
+</#macro>
+<#-- End output macro -->
+
+<#assign patient_field_names = patientFieldNames?sequence?sort>
+<#assign treatment_field_names = treatmentFieldNames?sequence?sort>
+
+<#assign timestamp = utils.timestamp()>
+
+<#assign filename="report-patients-${timestamp}.csv">
+<@outputTo file="${filename}">
+<@output_csv_info fields=patient_field_names items=patients/>
+</@outputTo>
+Wrote all patient info to ${filename}
+
+<#assign filename="report-patients-filtered-${timestamp}.csv">
+<@outputTo file="${filename}">
+<@output_csv_info fields=patient_field_names items=patients filterfields=["PATIENT ID"]/>
+</@outputTo>
+Wrote filtered patient info to ${filename}
+
+<#assign filename="report-treatments-${timestamp}.csv">
+<@outputTo file="${filename}">
+<@output_csv_info fields=treatment_field_names items=[] output_items=false/>
+<#list patients as patient>
+  <@output_csv_info fields=treatment_field_names items=patient.treatments
+                    output_header=false strip_units=true/>
+</#list>
+</@outputTo>
+Wrote treatment info to ${filename}
 ```
