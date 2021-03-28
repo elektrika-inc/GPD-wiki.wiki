@@ -81,7 +81,7 @@ of the fields returned by the Thymatron).
 
 Example (assuming `treatment["CHARGE DELIVERED"]` has the value `309.7 mC`):
 
-```
+```ftl
 Charge Delivered: ${utils.stripUnit(treatment["CHARGE DELIVERED"])}
 ``` 
 
@@ -143,7 +143,7 @@ any spaces or punctuation, you can reference it as `${patient.FIELD}` and
 
 The template itself:
 
-```
+```ftl
 <#ftl output_format="plainText">
 
 == Patient Treatment Summary (${startDate} to ${endDate}) ==
@@ -191,7 +191,7 @@ This is a modification of the above template that, instead of writing each patie
 treatment date/times to one file, creates a separate file for each patient, of the
 form <code>report-<em>patient_id</em>-<em>patient_counter</em>.txt</code>.
 
-```
+```ftl
 <#ftl output_format="plainText">
 
 == Patient Treatment Summary (${startDate} to ${endDate}) ==
@@ -217,10 +217,19 @@ This is a rather extended example showing how templates can be used to output mu
 files in one run, with optional filtering of fields (as below, one `patient-filtered`
 report is saved without the `PATIENT ID` field).
 
-```
+```ftl
 <#ftl output_format="plainText">
 
-<#-- Output macro -->
+<#-- 
+  Output macro
+  Parameters
+    fields - sequence of field names to consider for output
+    items - the actual data items (patient or treatment) with values keyed by fields
+    output_header - true to output a CSV header row
+    output_items - true to output the values in 'items'
+    strip_units - true to remove units from item values (using utils.stripUnits)
+    filterfields - a sequence of field names to exclude from output
+-->
 <#macro output_csv_info fields items output_header=true output_items=true
                         strip_units=true filterfields=[]>
 <#if output_header>
@@ -254,21 +263,26 @@ report is saved without the `PATIENT ID` field).
 
 <#assign timestamp = utils.timestamp()>
 
+<#-- Write all patient info -->
 <#assign filename="report-patients-${timestamp}.csv">
 <@outputTo file="${filename}">
 <@output_csv_info fields=patient_field_names items=patients/>
 </@outputTo>
 Wrote all patient info to ${filename}
 
+<#-- Write patient info excluding the "PATIENT ID" field -->
 <#assign filename="report-patients-filtered-${timestamp}.csv">
 <@outputTo file="${filename}">
 <@output_csv_info fields=patient_field_names items=patients filterfields=["PATIENT ID"]/>
 </@outputTo>
 Wrote filtered patient info to ${filename}
 
+<#-- Write info for all treatments in all patients -->
 <#assign filename="report-treatments-${timestamp}.csv">
 <@outputTo file="${filename}">
+<#-- First we write the header row -->
 <@output_csv_info fields=treatment_field_names items=[] output_items=false/>
+<#-- and then go through all the patients' treatments writing the data columns -->
 <#list patients as patient>
   <@output_csv_info fields=treatment_field_names items=patient.treatments
                     output_header=false strip_units=true/>
