@@ -314,6 +314,10 @@ the root hash via the `treatments` key.
 may not be present, and its use should be guarded by a missing value test
 (`<#if currentTreatment??> ... </#if>`).
 
+Finally, when generating reports from the Treatment List, you will not be prompted for a
+date range – all of the current patient's treatments (i.e. those in your Treatment List)
+will be included regardless of treatment date.
+
 <!-- References -->
 
 [FM-mvto]: https://freemarker.apache.org/docs/dgui_template_exp.html#dgui_template_exp_missing_test
