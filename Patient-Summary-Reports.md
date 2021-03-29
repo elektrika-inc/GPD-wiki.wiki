@@ -69,6 +69,13 @@ date range; and `treatments`, which is a sequence of treatment hashes.
 Each treatment hash has all of the fields found in the treatment info – `% ENERGY SET`,
 `EEG ENDPOINT`, etc. – as well as `TREATMENT DATE`.
 
+Finally, the `currentPatient` key *may or may not* be in the root hash, depending on
+whether a patient was selected in the Patient List when the report was run. If it is
+present, it has the same fields and `treatments` sequence as each patient in the
+`patients` sequence. You can test for the presence of `currentPatient` using the
+FreeMarker [missing value test operator][FM-mvto], i.e. `<#if currentPatient??> ...
+</#if>`.
+
 ### `utils` object
 
 The `utils` object provides convenience methods for formatting values in your template.
@@ -290,3 +297,7 @@ Wrote filtered patient info to ${filename}
 </@outputTo>
 Wrote treatment info to ${filename}
 ```
+
+<!-- References -->
+
+[FM-mvto]: https://freemarker.apache.org/docs/dgui_template_exp.html#dgui_template_exp_missing_test
