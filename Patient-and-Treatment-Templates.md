@@ -202,8 +202,8 @@ program [Preferences](Preferences) screen.
 
 ![Template Preferences](images/template-prefs.png)
 
-Here you can edit the templates for patients, treatments, and [patient summary
-reports](Patient-Summary-Reports), as well as set the following options:
+Here you can edit the templates for patients, treatments, and [patient/treatment summary
+reports](Patient-and-Treatment-Summary-Reports), as well as set the following options:
 
 #### Insert Missing Template Fields in new Treatments and Patients
 

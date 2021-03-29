@@ -10,7 +10,7 @@
 * [HL7 Functionality](HL7-Functionality)
 * [Markers](Markers)
 * [Finalizing Treatments](Finalizing-Treatments)
-* [Patient Summary Reports](Patient-Summary-Reports)
+* [Patient and Treatment Summary Reports](Patient-and-Treatment-Summary-Reports)
 * [Preferences](Preferences)
 * [Keyboard Shortcuts](Keyboard-Shortcuts)
 * [Additional Thanks](Additional-Thanks)

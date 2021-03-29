@@ -69,7 +69,7 @@ mark certain treatments as transmitted, aka finalized.
 
 ---
 
-### [Patient Summary Reports](Patient-Summary-Reports)
+### [Patient and Treatment Summary Reports](Patient-and-Treatment-Summary-Reports)
 
 Complex reports can be generated from patient and treatment data using a sophisticated
 templating language.
