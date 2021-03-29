@@ -10,6 +10,7 @@
 * [Report Template](#report-template)
   * [`@outputTo` Example](#outputto-example)
   * [Convert to CSV Example](#convert-to-csv-example)
+* [Treatment Summary Reports](#treatment-summary-reports)
 
 ## Overview
 
@@ -69,12 +70,12 @@ date range; and `treatments`, which is a sequence of treatment hashes.
 Each treatment hash has all of the fields found in the treatment info – `% ENERGY SET`,
 `EEG ENDPOINT`, etc. – as well as `TREATMENT DATE`.
 
-Finally, the `currentPatient` key *may or may not* be in the root hash, depending on
-whether a patient was selected in the Patient List when the report was run. If it is
-present, it has the same fields and `treatments` sequence as each patient in the
-`patients` sequence. You can test for the presence of `currentPatient` using the
-FreeMarker [missing value test operator][FM-mvto], i.e. `<#if currentPatient??> ...
-</#if>`.
+Finally, <a name="currentPatient">the `currentPatient`</a> key *may or may not* be in the
+root hash, depending on whether a patient was selected in the Patient List when the report
+was run. If it is present, it has the same fields and `treatments` sequence as each
+patient in the `patients` sequence. You can test for the presence of `currentPatient`
+using the FreeMarker [missing value test operator][FM-mvto], i.e. `<#if currentPatient??>
+... </#if>`.
 
 ### `utils` object
 
@@ -297,6 +298,21 @@ Wrote filtered patient info to ${filename}
 </@outputTo>
 Wrote treatment info to ${filename}
 ```
+
+## Treatment Summary Reports
+
+These type of report templates can also be run from the Treatment List via the *File →
+Generate Summary Reports...* menu item. In this case the data model is somewhat different:
+
+&nbsp;&nbsp; ![Treatment Report Data Model](images/treatment-report-data-model.png)
+
+Rather than a `patients` sequence, we have a single `patient` hash – and this `patient`
+does not have a `treatments` sub-sequence; rather, the treatments are listed directly in
+the root hash via the `treatments` key.
+
+`currentTreatment`, as with [`currentPatient`](#currentPatient) described above, may or
+may not be present, and its use should be guarded by a missing value test
+(`<#if currentTreatment??> ... </#if>`).
 
 <!-- References -->
 
