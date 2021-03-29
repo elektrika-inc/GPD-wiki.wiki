@@ -11,6 +11,7 @@
   * [`@outputTo` Example](#outputto-example)
   * [Convert to CSV Example](#convert-to-csv-example)
 * [Treatment Summary Reports](#treatment-summary-reports)
+  * [Generating Reports after Collection](#automatically-generating-treatment-summary-reports-after-collection)
 
 ## Overview
 
@@ -317,6 +318,35 @@ may not be present, and its use should be guarded by a missing value test
 Finally, when generating reports from the Treatment List, you will not be prompted for a
 date range – all of the current patient's treatments (i.e. those in your Treatment List)
 will be included regardless of treatment date.
+
+### Automatically Generating Treatment Summary Reports After Collection
+
+You can have GPD automatically run one or more treatment summary reports after treatment
+data is collected from the Thymatron. This can be used to fill out required forms, update
+CSV files for the current patient, etc.
+
+To enable this feature, edit the [extra configuration](Preferences#extra-configuration)
+file in the Preferences dialog, and set the following properties:
+
+```properties
+# The folder in which to save the output of the reports. Note that 
+#   1) All backslashes in the path are escaped with a second backslash
+#   2) The colon after the drive letter is escaped with a backslash  
+#
+# Also, if this property is set, the user will no longer be prompted for a folder
+# when generating summary reports from the Patient or Treatment List -- all
+# summary reports will be saved here automatically.
+summary-reports-save-folder = C\:\\Path\\To\\Reports\\Folder
+
+# A comma- and/or space-separated list of summary reports to generate when
+# treatment data is collected. These report names can be found in the Summary
+# Reports dialog when you generated reports from the Patient or Treatment List.
+treatment-collected-generate-reports = report-name-1.ftl, report-name-2.ftl
+
+# The file extension (*without* the '.') that will be used when auto-generating summary
+# reports when a treatment is collected.
+treatment-collected-reports-extension = txt
+``` 
 
 <!-- References -->
 

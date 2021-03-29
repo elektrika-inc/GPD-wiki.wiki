@@ -5,6 +5,8 @@ windows. The various options are grouped into categories, each in a separate tab
 
 ![Preferences Dialog](images/general-prefs.png)
 
+## Tabs
+
 <dl>
 <dt>General</dt>
 <dd>Options that affect the overall behavior of the program, including the font used for the
@@ -43,3 +45,10 @@ windows. The various options are grouped into categories, each in a separate tab
 <dt>Finalization</dt>
 <dd>Options related to the finalization of treatments and patients</dd>
 </dl>
+
+## Extra Configuration
+
+There are certain configuration properties that do not have corresponding controls in
+the Preferences dialog, but which can be set manually using a properties file that
+can be accessed via the menu *File → Edit extra configuration...*. The name and
+value of these properties are described in the relevant guide.
