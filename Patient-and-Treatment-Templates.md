@@ -186,9 +186,12 @@ and check for error message prefixed by `TemplateHelper#evalFieldExpr:`.
 After the second `@` of an `@IF`, `@UNLESS`, or `@EVAL`, you can either use no space, or
 one space, but not two or more:
 
-&nbsp;&nbsp;&nbsp; ![Spacing Diagram](images/if-unless-spacing.png)
+&nbsp;&nbsp;&nbsp; ![If-Unless Spacing Diagram](images/if-unless-spacing.png)
 
 Likewise, in the expression body of these constructs you cannot use two spaces in a row.
+
+&nbsp;&nbsp;&nbsp; ![Eval Spacing Diagram](images/eval-spacing.png)
+
 
 ## Additional Variables
 
