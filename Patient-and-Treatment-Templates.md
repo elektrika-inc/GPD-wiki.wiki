@@ -5,7 +5,7 @@
 * [Templates](#templates)
 * [Template File Format](#template-file-format)
   * [Variable-Syntax](#variable-syntax)
-  * [Selectively Inserting Fields: @IF and @UNLESS](#selectively-inserting-fields-if-and-unless)
+  * [Selectively Inserting Fields: @IF, @UNLESS, and @EVAL](#selectively-inserting-fields-if-unless-and-eval)
 * [Additional Variables](#additional-variables)
 * [Inserting Template Fields](#inserting-template-fields)
 * [Template Settings](#template-settings)
@@ -80,18 +80,21 @@ It is generally a good idea to keep the field names in the Patient and Treatment
 distinct from each other, so that there's no confusion about the source of a field's
 value.
 
-### Selectively Inserting Fields: @IF and @UNLESS
+### Selectively Inserting Fields: @IF, @UNLESS, and @EVAL
 
 There are times that you want to insert a field only if another field is present or not
-present (particularly when missing fields are being inserted automatically via the
-[*Insert Missing Template Fields in new Treatments and
+present or has a specific value (particularly when missing fields are being inserted
+automatically via the [*Insert Missing Template Fields in new Treatments and
 Patients*](#insert-missing-template-fields-in-new-treatments-and-patients) option).
 
-For this we have the `@IF()@` and `@UNLESS()@` constructs. If you prefix a field name in
-your template with `@IF(<other field name>)@`, the field will be inserted only if `<other
-field name>` is already in your patient/treatment info. Likewise, `@UNLESS(<other field
-name>)@` will cause a field to be considered only if `<other field name>` is *not* already
-in your patient/treatment info.
+For this we have the `@IF()@`, `@UNLESS()@`, and `@EVAL{}` constructs.
+
+#### `@IF` and `@UNLESS`
+
+If you prefix a field name in your template with `@IF(<other field name>)@`, the field
+will be inserted only if `<other field name>` is already in your patient/treatment info.
+Likewise, `@UNLESS(<other field name>)@` will cause a field to be considered only if
+`<other field name>` is *not* already in your patient/treatment info.
 
 These constructs also support testing for values:  `@IF(<other field name> = <value>)@`.
 In this case, `<other field name>` has to be present *and* have the value specified by
@@ -123,13 +126,69 @@ If the user selects `Good` as the value for `Seizure Quality`, then `Post-Treatm
 Validated: True` will be inserted into the treatment information; if the user selects
 `Bad`, no value will be inserted.
 
+#### `@EVAL`
+
+For cases where `@IF` and `@UNLESS` do not suffice (such as if you need to check the
+values of two or more other fields, or need to search the value of a field), you can
+use the `@EVAL` construct:
+
+```
+@EVAL{<expression>}@
+```
+
+&emsp; **Note the use of curly braces `{ }` rather than parentheses to delimit `<expression>`!**
+
+`<expression>` in turn is built up of one or more tests separated by the logical operators
+`&&` (and), `||` (or), prefixed by `!` (not), and optionally grouped by parentheses.
+
+The available tests are listed below. In all of these tests, the values of `<field>`,
+`<value>`, and `<text>` must be enclosed in double quotation marks.
+
+* `HAS(<field>)` – evaluates to `true` if `<field>` is present. 
+  
+  &emsp; Example: `HAS("% Energy Set")`
+  
+* `EQUALS(<field>, <value>)` – `true` if `<field>` is present and has the value `<value>`.
+  
+  &emsp; Example: `EQUALS("Frequency", "50 Hz")`
+  
+* `STARTSWITH(<field>, <text>)` – `true` if `<field>` is present and starts with `<text>`.
+  
+  &emsp; Example: `STARTSWITH("ELECTRODE PLACEMENT", "Unilateral")`
+  
+* `ENDSWITH(<field>, <text>)` – `true` if `<field>` is present and ends with `<text>`.
+  
+  &emsp; Example: `ENDSWITH("EVALUATION", "Effective")`
+  
+* `CONTAINS(<field>, <text>)` – `true` if `<field>` is present and contains `<text>`.
+  
+  &emsp; Example: `CONTAINS("RECOMMENDATION", "ADDITIONAL")`
+
+And now an example of a complex expression using operators and parentheses (I present the
+example split over two lines, but in your actual template it must be all on one line):
+
+```
+@EVAL{HAS("FINAL TREATMENT") && !(CONTAINS("EVALUATION", "trouble") ||
+            STARTSWITH("Maximum Sustained Power", "N/A"))}@ Course Finished: Yes
+```
+
+**Debugging `@EVAL` expressions**
+
+If there is an error in your expression, it will simply evaluate to false and the prefixed
+field will not be inserted. To see if an error was raised, look at your most recent log
+
+> *Help → Open Logs Folder* menu item
+
+and check for error message prefixed by `TemplateHelper#evalFieldExpr:`.
+
 **Warning About Spaces**
 
-After the second `@` of an `@IF` or `@UNLESS`, you can either use no space, or one space,
-but not two or more:
+After the second `@` of an `@IF`, `@UNLESS`, or `@EVAL`, you can either use no space, or
+one space, but not two or more:
 
 &nbsp;&nbsp;&nbsp; ![Spacing Diagram](images/if-unless-spacing.png)
 
+Likewise, in the expression body of these constructs you cannot use two spaces in a row.
 
 ## Additional Variables
 
