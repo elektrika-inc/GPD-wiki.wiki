@@ -141,6 +141,15 @@ use the `@EVAL` construct:
 `<expression>` in turn is built up of one or more tests separated by the logical operators
 `&&` (and), `||` (or), prefixed by `!` (not), and optionally grouped by parentheses.
 
+* `<expr1> && <expr2>` evaluates to `true` if both `<expr1>` and `<expr2>` are `true`.
+
+* `<expr1> || <expr2>` evaluates to `true` if either `<expr1>` or `<expr2>` is `true`.
+
+* `!<expr>` evaluates to `true` if `<expr>` is `false`.
+
+* `(<expr>)` is used to group expressions for the purpose of applying logical operators
+  to the group as a whole, for instance in `!(<expr1> && <expr2>)`.
+
 The available tests are listed below. In all of these tests, the values of `<field>`,
 `<value>`, and `<text>` must be enclosed in double quotation marks.
 
