@@ -6,6 +6,8 @@
 * [Template File Format](#template-file-format)
   * [Variable-Syntax](#variable-syntax)
   * [Selectively Inserting Fields: @IF, @UNLESS, and @EVAL](#selectively-inserting-fields-if-unless-and-eval)
+    * [`@IF` and `@UNLESS`](#if-and-unless)
+    * [`@EVAL`](#eval)
 * [Additional Variables](#additional-variables)
 * [Inserting Template Fields](#inserting-template-fields)
 * [Template Settings](#template-settings)
