@@ -49,6 +49,12 @@ windows. The various options are grouped into categories, each in a separate tab
 ## Extra Configuration
 
 There are certain configuration properties that do not have corresponding controls in
-the Preferences dialog, but which can be set manually using a properties file that
-can be accessed via the menu *File → Edit extra configuration...*. The name and
-value of these properties are described in the relevant guide.
+the Preferences dialog, but which can be set manually using a properties file accessed
+via the *File → Edit extra configuration...* menu item. The names and
+values of these properties are documented elsewhere, in whichever guide describes their
+corresponding functionality (for instance, the extra properties that control automatic
+generation of summary reports are described in the relevant section of the [Patient
+and Treatment Summary Reports][auto-gen-reports] page).
+
+[auto-gen-reports]: Patient-and-Treatment-Summary-Reports#automatically-generating-treatment-summary-reports-after-collection
+
