@@ -2,7 +2,7 @@
 
 **Nils Freundlieb**  *[Dr.med., Universitätsklinikum Hamburg-Eppendorf]*
 
-Provided the principal impetus for program development, and valuable insight into both
+Provided the initial impetus for program development, and valuable insight into both
 clinical research methodologies and program usability.
 
 ----
