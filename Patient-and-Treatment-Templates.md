@@ -175,6 +175,14 @@ The available tests are listed below. In all of these tests, the values of `<fie
   
   &emsp; Example: `CONTAINS("RECOMMENDATION", "ADDITIONAL")`
 
+Also, there is a function that can be used in conjunction with the numeric comparison
+operators `<`, `>`, `<=`, `>=`.
+
+* `NUMVAL(<field>)` – returns the numeric value of the field, or `-1000000` (negative one
+  million) if the field is not numeric.
+  
+  &emsp; Example: `NUMVAL("% ENERGY SET") >= 60`
+
 And now an example of a complex expression using operators and parentheses (I present the
 example split over two lines, but in your actual template it must be all on one line):
 
