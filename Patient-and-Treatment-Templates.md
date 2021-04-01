@@ -11,6 +11,7 @@
 * [Additional Variables](#additional-variables)
 * [Inserting Template Fields](#inserting-template-fields)
 * [Template Settings](#template-settings)
+  * [Advanced Settings](#advanced-settings)
 
 ## Templates
 
@@ -303,3 +304,30 @@ then GPD will pop up a dialog prompting you to enter a value for that field.
 
 By selecting the above two options, you can automatically populate a new patient or
 treatment with a standard set of data.
+
+
+### Advanced Settings
+
+Certain settings are available only through the [extra configuration](Preferences#extra-configuration)
+file in the Preferences dialog:
+
+```ini
+# If set to true, when the user is inserting patient/treatment template fields and
+# the final value is blank (i.e. all whitespace), and the field already exists in the
+# document, do not insert anything new. This can prevent previously defined field values
+# from being overwritten by blank new values.
+skip-blank-value-fields = false
+
+# If set to true, when the user invokes "Insert Missing Template Fields", GPD will
+# re-insert all template fields, regardless of whether they already exist in the
+# info area. After field insertion is complete, the document will have duplicate field
+# definitions removed (the most recent definition will be copied to the location where any
+# previous definition was found).
+insert-all-template-fields = false
+```
+
+By setting both of these to `true`, you can set up a workflow where certain fields are
+defined before treatment is administered (via `Treatment`→`New Empty Treatment`), while
+still allowing for the previous values to be modified after collection is complete. The
+criteria for selecting which fields are considered for modification can be made quite
+complex using the `@IF`, `@UNLESS`, and `@EVAL` constructs in your template. 
