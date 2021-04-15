@@ -19,6 +19,11 @@ options found on the `Export/Printing` tab in Preferences.
 
 Determines the page format, orientation, and text size of the generated PDF.
 
+#### Include Graph Channels in PDF
+
+Here you can check or uncheck individual channels, to control which will graphs be
+included in the PDF.
+
 #### Text Rendering
 
 If set to `ASCII`, the text that appears in the PDF will be restricted to the ASCII
