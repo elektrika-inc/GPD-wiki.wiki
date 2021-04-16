@@ -11,14 +11,15 @@
 ### Patient List
                          
 <table>
-<tr><td><code>  Ctrl+O     </code></td><td> Open Patient by ID                         </td></tr>
-<tr><td><code>  Ctrl+E     </code></td><td> View selected patient's treatments         </td></tr>
-<tr><td><code>  Ctrl+W     </code></td><td> Logout                                     </td></tr>
-<tr><td><code>  Ctrl+Q     </code></td><td> Quit Program                               </td></tr>
-<tr><td><code>  Ctrl+F     </code></td><td> Go to Search field                         </td></tr>
-<tr><td><code>  Ctrl+N     </code></td><td> Collect new treatment for selected patient </td></tr>
-<tr><td><code>  Ctrl+U     </code></td><td> Show only unfinalized patients             </td></tr>
-<tr><td><code>  Ctrl+Alt+P </code></td><td> Preferences                                </td></tr>
+<tr><td><code>  Ctrl+Shift+N </code></td><td> New Patient                                </td></tr>
+<tr><td><code>  Ctrl+O       </code></td><td> Open Patient by ID                         </td></tr>
+<tr><td><code>  Ctrl+E       </code></td><td> View selected patient's treatments         </td></tr>
+<tr><td><code>  Ctrl+W       </code></td><td> Logout                                     </td></tr>
+<tr><td><code>  Ctrl+Q       </code></td><td> Quit Program                               </td></tr>
+<tr><td><code>  Ctrl+F       </code></td><td> Go to Search field                         </td></tr>
+<tr><td><code>  Ctrl+N       </code></td><td> Collect new treatment for selected patient </td></tr>
+<tr><td><code>  Ctrl+U       </code></td><td> Show only unfinalized patients             </td></tr>
+<tr><td><code>  Ctrl+Alt+P   </code></td><td> Preferences                                </td></tr>
 </table>
 
 ### Treatment List
