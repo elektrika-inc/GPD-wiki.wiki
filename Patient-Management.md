@@ -80,4 +80,31 @@ Some examples:
 
 [Pattern]: https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html
 
+### Advanced Settings
+
+Certain settings are available only through the [extra configuration](Preferences#extra-configuration)
+file in the Preferences dialog:
+
+```ini
+# If non-blank, this BeanShell script will be evaluated to validate the PID entered
+# when creating a new patient. It should return either true or false, indicating if
+# the PID is valid. The user-entered PID will be injected into the BeanShell global
+# namespace as a String named 'pid'.
+# 
+# ** This path is evaluated relative to the user prefs path **
+
+validate-pid-script = validate-pid.bsh
+```
+
+Here is a sample validation script (which, in the above configuration, would be saved as
+`validate-pid.bsh` in the user preferences folder), that simply checks if the entered Patient
+ID is at least five characters long:
+
+```java
+return pid.length() >= 5;
+```
+
+For complex validation requirements, contact [`info@elektrika-inc.com`](mailto:info@elektrika-inc.com)
+for assistance.
+
 <!-- :maxLineLen=94: -->
