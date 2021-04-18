@@ -234,13 +234,16 @@ report is saved without the `PATIENT ID` field).
   Parameters
     fields - sequence of field names to consider for output
     items - the actual data items (patient or treatment) with values keyed by fields
+    parent_item - if the item we're examining does not contain a particular field,
+                  we'll attempt to find it in this hash.
     output_header - true to output a CSV header row
     output_items - true to output the values in 'items'
     strip_units - true to remove units from item values (using utils.stripUnits)
     filterfields - a sequence of field names to exclude from output
 -->
-<#macro output_csv_info fields items output_header=true output_items=true
-                        strip_units=true filterfields=[]>
+<#macro output_csv_info fields items parent_item={} 
+                        output_header=true output_items=true strip_units=true
+                        filterfields=[]>
 <#if output_header>
   <#list fields as field>
     <#if !filterfields?seq_contains(field)>
@@ -253,7 +256,7 @@ report is saved without the `PATIENT ID` field).
   <#list items as item>
     <#list fields as field>
       <#if !filterfields?seq_contains(field)>
-        <#local val = item[field]!"">
+        <#local val = item[field]!parent_item[field]!"">
         <#if val?length != 0>
           <#if strip_units><#local val = utils.stripUnit(val)></#if>
           <#local val = utils.escapeCsv(val)>
@@ -291,9 +294,12 @@ Wrote filtered patient info to ${filename}
 <@outputTo file="${filename}">
 <#-- First we write the header row -->
 <@output_csv_info fields=treatment_field_names items=[] output_items=false/>
-<#-- and then go through all the patients' treatments writing the data columns -->
+<#-- and then go through all the patients' treatments writing the data columns. Note
+     that if a value for a data column (i.e. a field) is not found in the treatment,
+     we search the patient's fields. -->
 <#list patients as patient>
   <@output_csv_info fields=treatment_field_names items=patient.treatments
+                    parent_item=patient
                     output_header=false strip_units=true/>
 </#list>
 </@outputTo>
