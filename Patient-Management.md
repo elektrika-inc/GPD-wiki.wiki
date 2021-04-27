@@ -47,7 +47,7 @@ into a more suitable format.
 #### Replacement Table Format
 
 Each line that's not blank and doesn't begin with a `#` will be treated as a regular
-expression [Pattern] and replacement string, separated by a ` -> ` (note the spaces around the
+expression [Pattern] and replacement string, separated by a ` -> ` (note the spaces around the
 arrow!). Each replacement will be performed on entered patient IDs, whether prompted because
 of the *Prompt for patient ID when creating a new patient* preference, or because of a
 `PROMPT` directive in an HL7 [Query Template](HL7-Functionality#patient-query-template) that
@@ -61,13 +61,13 @@ Some examples:
 * Your barcode scanner inserts an "A" at the start of the patient ID string and you want
   to remove it:
   
-  Replacement line (note that there is a space after the arrow `->`): <code>^A -&gt;&nbsp;</code>
+  Replacement line (note that there is a space after the arrow `->`): `^A -> `
   
   So a scanned ID `A3490872394` would be transformed to `3490872394`.
 
 * The scanner inserts a string of extraneous `=` and `+` after the patient ID:
 
-  Replacement line: `[=\+]+$ -> `
+  Replacement line: `[=\+]+$ -> `
   
   In this case, `34234324==+===+` would result in `34234324`.
 

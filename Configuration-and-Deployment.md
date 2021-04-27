@@ -149,7 +149,7 @@ indicated by the `check-db-setup-script` property in `database.config`. That scr
 turn references the others that you find in the same folder.
 
 The second point of entry is the `hsqldb-mybatis-gpd.properties` and
-`hsqldb-mybatis-gpd-config.xml` files in the `dbconf\resources\com\elektrika\gpd \mybatis`
+`hsqldb-mybatis-gpd-config.xml` files in the `dbconf\resources\com\elektrika\gpd\mybatis`
 folder (and referenced by the `mybatis-properties-resource` and `mybatis-config-resource`
 settings in database.config). The former specifies the JDBC driver, connection URL,
 username, and password that will be used to make database connections, and the second
@@ -171,7 +171,8 @@ And so, to adapt GPD to use your particular SQL DB:
 2. Make a new directory in `sql` directory, next to the `hsqldb` folder (let's call it
    `MSSQL` for the purpose of this example), and copy all the `.sql` files from `hsqldb`
    into `MSSQL`. You will not need to modify any of the programming commands (i.e. those
-   that start with a `*` or `\`), but only the SQL statements themselves.
+   that start with a `*` or <code>&Backslash;</code>), but only the SQL statements
+   themselves.
 
 3. Change `database.config` to point to your new script:
 
