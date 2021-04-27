@@ -11,15 +11,16 @@
 ### Patient List
                          
 <table>
-<tr><td><code>  Ctrl+Shift+N </code></td><td> New Patient                                </td></tr>
-<tr><td><code>  Ctrl+O       </code></td><td> Open Patient by ID                         </td></tr>
-<tr><td><code>  Ctrl+E       </code></td><td> View selected patient's treatments         </td></tr>
-<tr><td><code>  Ctrl+W       </code></td><td> Logout                                     </td></tr>
-<tr><td><code>  Ctrl+Q       </code></td><td> Quit Program                               </td></tr>
-<tr><td><code>  Ctrl+F       </code></td><td> Go to Search field                         </td></tr>
-<tr><td><code>  Ctrl+N       </code></td><td> Collect new treatment for selected patient </td></tr>
-<tr><td><code>  Ctrl+U       </code></td><td> Show only unfinalized patients             </td></tr>
-<tr><td><code>  Ctrl+Alt+P   </code></td><td> Preferences                                </td></tr>
+<tr><td><code> Ctrl+Shift+N </code></td><td> New Patient                                </td></tr>
+<tr><td><code> Ctrl+O       </code></td><td> Open Patient by ID                         </td></tr>
+<tr><td><code> Ctrl+E       </code></td><td> View selected patient's treatments         </td></tr>
+<tr><td><code> Ctrl+W       </code></td><td> Logout                                     </td></tr>
+<tr><td><code> Ctrl+Q       </code></td><td> Quit Program                               </td></tr>
+<tr><td><code> Ctrl+F       </code></td><td> Go to Search field                         </td></tr>
+<tr><td><code> Ctrl+N       </code></td><td> Collect new treatment for selected patient </td></tr>
+<tr><td><code> Ctrl+Shift+E </code></td><td> New Empty Treatment for selected patient   </td></tr>
+<tr><td><code> Ctrl+U       </code></td><td> Show only unfinalized patients             </td></tr>
+<tr><td><code> Ctrl+Alt+P   </code></td><td> Preferences                                </td></tr>
 </table>
 
 ### Treatment List
@@ -29,7 +30,7 @@
 <tr><td><code> Ctrl+W       </code></td><td>  Close Treatment List             </td></tr>
 <tr><td><code> Ctrl+F       </code></td><td>  Go to Search field               </td></tr>
 <tr><td><code> Ctrl+N       </code></td><td>  Collect new treatment            </td></tr>
-<tr><td><code> Ctrl+Shift+N </code></td><td>  New Empty Treatment              </td></tr>
+<tr><td><code> Ctrl+Shift+E </code></td><td>  New Empty Treatment              </td></tr>
 <tr><td><code> Ctrl+Shift+L </code></td><td>  Collect into Current Treatment   </td></tr>
 <tr><td><code> Ctrl+Shift+M </code></td><td>  Insert Monitoring Marker Info    </td></tr>
 <tr><td><code> Ctrl+K       </code></td><td>  Mark treatment as finalized      </td></tr>
