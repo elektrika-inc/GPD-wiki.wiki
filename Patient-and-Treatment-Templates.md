@@ -12,6 +12,7 @@
 * [Inserting Template Fields](#inserting-template-fields)
 * [Template Settings](#template-settings)
   * [Advanced Settings](#advanced-settings)
+* [Controlling Templates via GUI Buttons](#controlling-templates-via-gui-buttons)
 
 ## Templates
 
@@ -95,9 +96,9 @@ For this we have the `@IF()@`, `@UNLESS()@`, and `@EVAL{}` constructs.
 #### `@IF` and `@UNLESS`
 
 If you prefix a field name in your template with `@IF(<other field name>)@`, the field
-will be inserted only if `<other field name>` is already in your patient/treatment info.
-Likewise, `@UNLESS(<other field name>)@` will cause a field to be considered only if
-`<other field name>` is *not* already in your patient/treatment info.
+will be inserted only if `<other field name>` is already in your patient/treatment info.
+Likewise, `@UNLESS(<other field name>)@` will cause a field to be considered only if
+`<other field name>` is *not* already in your patient/treatment info.
 
 These constructs also support testing for values:  `@IF(<other field name> = <value>)@`.
 In this case, `<other field name>` has to be present *and* have the value specified by
@@ -331,3 +332,66 @@ defined before treatment is administered (via `Treatment`→`New Empty Treatment
 still allowing for the previous values to be modified after collection is complete. The
 criteria for selecting which fields are considered for modification can be made quite
 complex using the `@IF`, `@UNLESS`, and `@EVAL` constructs in your template. 
+
+
+## Controlling Templates via GUI Buttons
+
+This feature allows you to create a new button in the Patient or Treatment List that
+affects template processing.
+
+Let us say that you want to add a new button to the Treatment List named *New Empty
+(Alternate)* that will have different template values than the standard *New Empty
+Treatment* menu command. In the documentation on [Customizing the UI][customize-ui] you
+see how to add a new button and tie it to an action, in this case "New Empty Treatment".
+However, there is an additional `config` attribute you can use on a `<button>` element to
+control template processing:
+
+```xml
+<button text="New Empty (Alternate)" action="New Empty Treatment"
+    config='
+    {
+      "templateVars" : {
+          "VARIABLE1" : "alpha",
+          "VARIABLE2" : "beta"
+      }
+    }
+    '/>
+```
+
+(Note that the value of the `config` attribute is enclosed in single quotes, so that the
+double quotes in the [JSON](https://www.json.org/) text don't interfere with XML parsing.
+Also, since newlines aren't significant in JSON, you can put simple `config` values all on
+one line, like `config='{"templateVars" : {"VARIABLE" : "value"}}'`).
+
+When the user presses this *New Empty (Alternate)* button, two additional variables will
+be made available during the next – and only the next – invocation of a template command
+(such as *Insert Missing Fields*). If the [*Insert Missing Template Fields in new
+Treatments and Patients*][insert-missing-pref] preference is checked, the template command
+will be invoked immediately upon creating the empty treatment, so the template will have
+access to those variables.
+
+In your treatment template, you can check for any of these variables to control what
+fields are inserted; for instance:
+
+```
+@IF(VARIABLE1 = alpha)@ TREATMENT TYPE: Alternate
+@UNLESS(VARIABLE2 = beta)@ TREATMENT TYPE: Standard
+```
+
+So if the standard *New Empty Treatment* command is used, the template will expand to
+
+```
+TREATMENT TYPE: Standard
+```
+
+while if the *New Empty (Alternate)* button is pressed, it will expand to
+
+```
+TREATMENT TYPE: Alternate
+```
+
+
+<!-- References -->
+
+[customize-ui]: Configuration-and-Deployment#customizing-the-ui
+[insert-missing-pref]: #insert-missing-template-fields-in-new-treatments-and-patients
