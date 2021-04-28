@@ -89,7 +89,8 @@ file in the Preferences dialog:
 # If non-blank, this BeanShell script will be evaluated to validate the PID entered
 # when creating a new patient. It should return either true or false, indicating if
 # the PID is valid. The user-entered PID will be injected into the BeanShell global
-# namespace as a String named 'pid'.
+# namespace as a String named 'pid'. If the script wants to return a custom error
+# message, it can set a String named 'errorMsg' in the global scope.
 # 
 # ** This path is evaluated relative to the user prefs path **
 
@@ -103,6 +104,43 @@ ID is at least five characters long:
 ```java
 return pid.length() >= 5;
 ```
+
+-----
+
+<details>
+<summary>A more involved PID validation script example <em>(click to expand)</em></summary>
+
+```java
+import org.apache.commons.lang3.StringUtils;
+
+String errorMsg = null;
+
+if (pid.length() != 10) {
+    errorMsg = "The PID must be 10 characters";
+    return false;
+}
+if (!StringUtils.isNumeric(pid)) {
+    errorMsg = "The PID must be numeric";
+    return false;
+}
+char digit1 = pid.charAt(0);
+char digit3 = pid.charAt(2);
+
+if ("0123".indexOf(digit1) == -1) {
+    errorMsg = "The first digit must be 0,1,2, or 3";
+    return false;
+}
+if (digit3 != '0' && digit3 != '1') {
+    errorMsg = "The third digit must be 0 or 1";
+    return false;
+}
+
+return true;
+```
+
+</details>
+
+-----
 
 For complex validation requirements, contact [`info@elektrika-inc.com`](mailto:info@elektrika-inc.com)
 for assistance.
