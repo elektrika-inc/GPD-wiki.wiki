@@ -343,25 +343,21 @@ Let us say that you want to add a new button to the Treatment List named *New Em
 (Alternate)* that will have different template values than the standard *New Empty
 Treatment* menu command. In the documentation on [Customizing the UI][customize-ui] you
 see how to add a new button and tie it to an action, in this case "New Empty Treatment".
-However, there is an additional `config` attribute you can use on a `<button>` element to
-control template processing:
+However, there is an additional `config` child element you can add to a `<button>` element
+to control template processing:
 
 ```xml
-<button text="New Empty (Alternate)" action="New Empty Treatment"
-    config='
-    {
-      "templateVars" : {
-          "VARIABLE1" : "alpha",
-          "VARIABLE2" : "beta"
-      }
-    }
-    '/>
+<button text="New Empty (Alternate)" action="New Empty Treatment">
+  <config>
+    <templateVars>
+      <var name="VARIABLE1" value="alpha"/>
+      <var name="VARIABLE2" value="beta"/>
+    </templateVars>
+  </config>
+</button>
 ```
 
-(Note that the value of the `config` attribute is enclosed in single quotes, so that the
-double quotes in the [JSON](https://www.json.org/) text don't interfere with XML parsing.
-Also, since newlines aren't significant in JSON, you can put simple `config` values all on
-one line, like `config='{"templateVars" : {"VARIABLE" : "value"}}'`).
+> Note that now the `<button>` element isn't self closing (i.e. it doesn't end with `/>`).
 
 When the user presses this *New Empty (Alternate)* button, two additional variables will
 be made available during the next – and only the next – invocation of a template command
