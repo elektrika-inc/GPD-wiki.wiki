@@ -1,5 +1,17 @@
 <!-- Patient Management -->
 
+### On this Page
+
+* [Patient Info Preferences](#patient-info-preferences)
+  * [Patient ID Field Name](#patient-id-field-name)
+  * [Show patient name even if blank](#show-patient-name-even-if-blank)
+  * [Prompt for patient name when creating a new patient](#prompt-for-patient-name-when-creating-a-new-patient)
+  * [Prompt for patient ID when creating a new patient](#prompt-for-patient-id-when-creating-a-new-patient)
+  * [Perform barcode scanner fixups on Patient ID](#perform-barcode-scanner-fixups-on-patient-id)
+    * [Replacement Table Format](#replacement-table-format)
+* [Advanced Settings](#advanced-settings)
+  * [Patient ID Validation Script](#patient-id-validation-script)
+
 ## Patient Info Preferences
 
 The *Patient Info* tab of the [Preferences](Preferences) dialog has a number of options
@@ -80,10 +92,12 @@ Some examples:
 
 [Pattern]: https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html
 
-### Advanced Settings
+## Advanced Settings
 
 Certain settings are available only through the [extra configuration](Preferences#extra-configuration)
 file in the Preferences dialog:
+
+### Patient ID Validation Script
 
 ```ini
 # If non-blank, this BeanShell script will be evaluated to validate the PID entered
