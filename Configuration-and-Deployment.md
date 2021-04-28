@@ -286,6 +286,8 @@ Resulting button bars:
 
  ![Patient List Button Bar](images/patient-button-bar.png)
 
+Buttons can also have an optional `<config>` child element that can be used to affect
+[patient and treatment template processing].
 
 ### Other Configuration
 
@@ -331,3 +333,8 @@ In summary:
   integrates its data storage into existing filesystem and database security structures.
 
 * Thus, GPD does not introduce any security or privacy concerns.
+
+
+<!-- References -->
+
+[patient and treatment template processing]: Patient-and-Treatment-Templates#controlling-templates-via-gui-buttons
