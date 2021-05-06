@@ -42,10 +42,13 @@ with certain EMR software.
 
 If checked, a PDF report will be generated and saved automatically after a treatment is
 collected in the Monitoring screen. Use the `Choose Dir` button to select the directory
-where these PDF files will be saved. Use the `Filename` button to set the filename
-template that will be used to name auto-saved reports. The filename template can refer
-to any fields of the treatment or patient using standard [variable syntax], along with a
-few additional variables:
+where these PDF files will be saved. 
+
+#### Export Filename Template
+
+Use the `Filename` button to set the filename template that will be used to name
+auto-saved reports. The filename template can refer to any fields of the treatment or
+patient using standard [variable syntax], along with a few additional variables:
   
 `TIMESTAMP` — the date and time of the treatment in `yyyyMMddHHmmss` format
   
@@ -53,6 +56,9 @@ few additional variables:
   
 The default filename template is `${PATIENT ID}-${TIMESTAMP}` which would, for example,
 generate a report filename like `5927482-20201015172311.pdf`.
+
+> Note that this filename template is also used when exporting EDF files from multiple
+> treatments.
 
 #### Attach graph data files to PDF
 
