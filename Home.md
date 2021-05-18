@@ -32,6 +32,9 @@ GPD runs on Windows computers from XP onward, including 7, 8, 8.1, and 10, on bo
 The software is distributed as a ZIP file. Simply unpack it wherever you prefer, and run
 `GPD.exe` to start the program.
 
+(You may, however, want to review the section on [portable mode](Configuration-and-Deployment#portable-mode)
+before running the program for the first time).
+
 ```
     It is recommended that you run an auto-update (see below) after
     installing the main distribution, as sometimes the most recent 
