@@ -57,8 +57,17 @@ patient using standard [variable syntax], along with a few additional variables:
 The default filename template is `${PATIENT ID}-${TIMESTAMP}` which would, for example,
 generate a report filename like `5927482-20201015172311.pdf`.
 
-> Note that this filename template is also used when exporting EDF files from multiple
-> treatments.
+<a name="edf-filename-template">
+
+Note that this filename template is also by default used when exporting EDF files from
+multiple treatments; however, you can customize the EDF filename template if you wish
+by defining an [extra configuration](Preferences#extra-configuration) property:
+
+```ini
+# If set and not empty, this will be used as a filename template when exporting EDF files,
+# rather than the default value of auto_export_filename property.
+edf-export-filename = ${PATIENT ID}-${TIMESTAMP}
+```
 
 #### Attach graph data files to PDF
 
