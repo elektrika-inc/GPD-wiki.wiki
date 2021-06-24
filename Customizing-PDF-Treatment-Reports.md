@@ -161,6 +161,26 @@ be aligned so that the units line up. In this case, these two lines would appear
 You can set the size of the graphs in the PDF, as well as add a page break between the
 summary and graphs.
 
+For more complete customization of graph dimensions in PDF exports, use these
+[extra configuration](Preferences#extra-configuration) properties:
+
+```ini
+# If set to an integer value, in PDF graphs each channel will be of this height, in points.
+# (Recall 1 point = 1/72" = 0.35mm)
+pdf-graph-channel-height = 68
+
+# If set to an integer value, in PDF graphs each row will display this number of seconds.
+pdf-graph-seconds-per-row = 9
+
+# If set to an integer value, provides the scale of EEG channels in PDF graphs, in μV/div.
+# The default is 200.
+pdf-graph-eeg-scale = 200
+
+# If set to an integer value, provides the scale of EMG/ECG channels in PDF graphs, in uV/div.
+# The default is 800.
+pdf-graph-emg-ecg-scale = 800
+```
+
 #### Include monitoring data in PDF export
 
 If on the `Monitoring/Collection` screen you save the monitoring data (either manually

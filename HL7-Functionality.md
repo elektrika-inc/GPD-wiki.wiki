@@ -4,6 +4,7 @@
 
 * [Overview](#overview)
 * [Preferences](#preferences)
+  * [Extra Config Preferences](#extra-config-preferences)
 * [Templates](#templates)
   * [Patient Query Template](#patient-query-template)
   * [Patient Info Template](#patient-info-template)
@@ -105,6 +106,16 @@ The HL7 tab in program preferences controls GPD’s interface with an EMR system
 
   Edit the respective template in a text-editor window.
 
+#### Extra Config Preferences
+
+These are the [extra configuration](Preferences#extra-configuration) properties that affect
+HL7 functionality:
+
+```ini
+# If set to true, a dialog indicating that an HL7 transmission was successful will be shown,
+# rather than the default behavior of showing a dialog only if an error occurred.
+show-HL7-transmit-success-message = false
+```
 
 ## Templates
 
@@ -371,4 +382,4 @@ the socket without reading an acknowledgement.
 GPD writes the bytes of the treatment report message to the file in standard HL7 format
 with carriage returns (`0x0D`) at the end of each segment.
 
-<!-- :wrap=soft:maxLineLen=90: -->
+<!-- :wrap=soft:maxLineLen=110: -->
