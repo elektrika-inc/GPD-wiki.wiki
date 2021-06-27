@@ -257,7 +257,7 @@ the second-oldest treatment is 2, etc.
 **`TIMESTAMP`, `YEAR`, `MONTH`, `DAY`, `TIME`**
 
 In both Patient and Treatment templates, these expand to the current timestamp
-(ex. "20210624114522"), year ("2021"), month ("06"), day ("24"), and time ("114522"),
+(ex. "`20210624114522`"), year ("`2021`"), month ("`06`"), day ("`24`"), and time ("`114522`"),
 respectively.
 
 ---------
