@@ -57,7 +57,15 @@ patient using standard [variable syntax], along with a few additional variables:
 The default filename template is `${PATIENT ID}-${TIMESTAMP}` which would, for example,
 generate a report filename like `5927482-20201015172311.pdf`.
 
-<a name="edf-filename-template">
+---
+
+##### Customizing EDF Export Filename
+
+<details>
+
+<summary>Click to Expand</summary>
+
+<br>
 
 Note that this filename template is also by default used when exporting EDF files from
 multiple treatments; however, you can customize the EDF filename template if you wish
@@ -68,6 +76,36 @@ by defining an [extra configuration](Preferences#extra-configuration) property:
 # rather than the default value of auto_export_filename property.
 edf-export-filename = ${PATIENT ID}-${TIMESTAMP}
 ```
+
+And if you need even *more* customization of the filename template, you can set up a
+[button in the GUI](Configuration-and-Deployment#customizing-the-ui) that will specify
+which filename template will be used. For instance, let us say that in your extra
+configuration you have
+
+```ini
+edf-export-filename           = ${PATIENT ID}-${TIMESTAMP}
+edf-export-filename-alternate = ${PATIENT COUNTER}-${TIMESTAMP}
+```
+
+Then, in your `gui-config.xml`, you can add a new button that sets the
+`EDF-EXPORT-PROPERTY` variable:
+
+```xml
+  <button text="Export All EDF (alt)" action="Export All Treatment Graphs to EDF">
+    <config>
+      <templateVars>
+        <var name="EDF-EXPORT-PROPERTY" value="edf-export-filename-alternate" />
+      </templateVars>
+    </config>
+  </button>
+```
+
+In this case, the value of the `edf-export-filename-alternate` property will be used
+for determining the filename, rather than `edf-export-filename` or `auto_export_filename`.
+
+</details>
+
+---
 
 #### Attach graph data files to PDF
 
