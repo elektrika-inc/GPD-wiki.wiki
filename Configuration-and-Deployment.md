@@ -247,6 +247,12 @@ corresponds to the menu item whose action you want the button to perform. The `a
 be upper- or lowercase, and you can leave out the ellipses "..." for menu items (like
 `Patient Files...` in the Patient menu) that have them.
 
+There is a special value, `glue`, for the `text` attribute of buttons (shown in the below
+example). This will create a spacer element that pushes all subsequent buttons to the
+right of the window, allowing you to separate your buttons into two groups, left and
+right. In this case, the value of the `action` attribute does not matter, and you can omit
+it.
+
 Making a custom button bar is useful for putting commonly used commands directly in front
 of the user, and can also provide for using your own clearer terminology for certain
 actions – for instance, you could create a button named "Transmit to Server" that would
@@ -274,6 +280,7 @@ Default `gui-config.xml`:
       <button text="Delete" action="DELETE PATIENT" />
       <button text="View Treatments" action="VIEW TREATMENTS" />
       <button text="Collect New Treatment" action="COLLECT NEW TREATMENT" />
+      <button text="glue"/>
       <button text="Files" action="PATIENT FILES" />
     </button-bar>
   </patient-list>
