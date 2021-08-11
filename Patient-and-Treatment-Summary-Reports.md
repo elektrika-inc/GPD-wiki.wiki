@@ -4,6 +4,7 @@
 
 * [Overview](#overview)
 * [Running Templates](#running-templates)
+  * [For a Subset of Patients](#running-templates-for-only-a-subset-of-patients)
 * [Data Model](#data-model)
   * [`utils` object](#utils-object)
   * [Template Directives](#template-directives)
@@ -48,6 +49,18 @@ choose the date range for the report:
 
 Choose the desired range, click `OK`, and a file chooser dialog will appear where you
 select the folder for the results of the template(s).
+
+### Running Templates for only a Subset of Patients
+
+To have GPD show a patient selection dialog after you select the template(s) to run, edit
+the [extra configuration](Preferences#extra-configuration) file in the Preferences dialog,
+and set the following property:
+
+```ini
+# If set to true, a dialog will be shown when running patient summary reports, allowing
+# you to choose only a subset of patients to process.
+choose-patients-for-summary-reports = true
+``` 
 
 ## Data Model
 
