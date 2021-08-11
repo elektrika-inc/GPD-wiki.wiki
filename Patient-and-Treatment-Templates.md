@@ -60,7 +60,7 @@ Comments: @MULTILINE@
 ### Variable-Syntax
 
 There are a few additional points to note here. First, you see *variable* syntax: the name
-of a different field enclosed in `${ }` with a default value given after the colon, i.e.
+of a different field enclosed in `${ }` with a default value given after the colon, i.e.
 `${VARIABLE:<default value>}`. When you insert a template field, that variable will be
 replaced by the value of the referenced field, or the default value if the field doesn't
 exist. In this case, if you insert the Patient field into a treatment text area,
