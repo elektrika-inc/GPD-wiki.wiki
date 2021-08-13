@@ -134,6 +134,18 @@ Example:
 
 `Report run on ${utils.timestamp()}` yields `Report run on 20210327154511`.
 
+#### `newMap()`
+
+Returns a new, empty, mutable `java.util.Map` (for advanced template usage).
+
+#### `newList()`
+
+Returns a new, empty, mutable `java.util.List` (for advanced template usage).
+
+#### `randInt(int min, int max)`
+
+Returns a random int between `min` and `max`, inclusive.
+
 ### Template Directives
 
 GPD makes certain "directives" available to provide advanced functionality in templates.
