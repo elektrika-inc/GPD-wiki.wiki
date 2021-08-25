@@ -146,6 +146,22 @@ Returns a new, empty, mutable `java.util.List` (for advanced template usage).
 
 Returns a random int between `min` and `max`, inclusive.
 
+#### `intHash(String s)`
+
+Return an integer hash code of a string.
+
+#### `sha1Hash(String s)`
+
+Return a hex-encoded representation of the SHA-1 hash of a given string. A SHA-1 hash is
+160-bits (aka 20 bytes, aka 40 hex characters), so if you want only a subset of the full
+hash, you can "slice" the result; for instance,
+
+    <#assign sha1 = utils.sha1Hash(patientId)>
+    ${sha1[32..]}
+
+would result in the final 8 characters of the hash.
+
+
 ### Template Directives
 
 GPD makes certain "directives" available to provide advanced functionality in templates.
