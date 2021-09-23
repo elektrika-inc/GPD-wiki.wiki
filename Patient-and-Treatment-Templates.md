@@ -216,6 +216,13 @@ Likewise, in the expression body of these constructs you cannot use two spaces i
 
 ## Additional Variables
 
+**`PATIENT USERNAME`**
+
+In both Patient and Treatment templates, set to the username of the user who created the
+patient.
+
+---------
+
 **`PATIENT COUNTER`**
 
 A number that is unique to every patient in the database, and can be accessed in Patient
