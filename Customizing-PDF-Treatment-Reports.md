@@ -122,6 +122,17 @@ If `Include monitoring data` is checked, the PDF will have attachments for both 
 `DAT` transmitted by the Thymatron and any `GPDT` monitoring files collected by GPD.
 If unchecked, only the graph data for the `DAT` will be attached.
 
+#### Attach CSV treatment summary to PDF
+
+By setting this [extra configuration](Preferences#extra-configuration) property
+
+```ini
+# If set to true, a CSV version of the treatment summary will be attached to generated PDFs
+pdf-attach-csv-summary = true
+```
+
+you can have a CSV version of the treatment summary attached to your PDF files as well.
+
 #### Print chart/report after collection
 
 If checked, after each treatment collection, the treatment chart and/or report will be
