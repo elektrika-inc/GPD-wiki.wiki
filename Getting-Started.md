@@ -104,11 +104,11 @@ by the machine, in the right text pane.
 ## Reviewing a Treatment Graph
 
 In the Treatment List, if you double-click a treatment (or press `Ctrl+E` or click the
-`View` button) the treatment graph will open in the Review Treatment window, after you
+`View` button) the treatment graph will open in the Review Treatment window after you
 choose which file to view (`DAT` or `GPDT`). By default, treatments will have both
 `DAT` and `GPDT` files associate with them. The `DAT` contains only post-treatment data
 as sent by the Thymatron, while the `GPDT` contains all data since you started
-monitoring. You need to choose which one of these two files to view.
+monitoring.
 
 ![Review Window](images/review-window.png)
 
