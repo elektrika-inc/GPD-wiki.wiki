@@ -1,1 +1,1 @@
-© 2021 Elektrika, Inc.
+© 2022 Elektrika, Inc.
