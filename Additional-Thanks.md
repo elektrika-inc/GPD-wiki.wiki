@@ -26,3 +26,9 @@ particularly with regards to ensuring correct handling of multi-byte character s
 Were instrumental in getting GPD's HL7 and MSSQL support off the ground, and working
 through the early bugs.
 
+----
+
+**Else Schneider** *[PhD, Universitäre Psychiatrische Kliniken Basel]*
+
+Provided insightful input into the design of GPD's report-generation and clinical interface capabilities.
+
