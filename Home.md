@@ -35,24 +35,21 @@ The software is distributed as a ZIP file. Simply unpack it wherever you prefer,
 (You may, however, want to review the section on [portable mode](Configuration-and-Deployment#portable-mode)
 before running the program for the first time).
 
-```
-    It is recommended that you run an auto-update (see below) after
-    installing the main distribution, as sometimes the most recent 
-    changes are distributed only as an update.
-```
-
 Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
 
 ### Update
 
-If you have already installed the program, you can update it by running the auto-updater.
-To access it,
+**Note**: Currently, the auto-update facility isn't working – the best way to ensure you're
+running the latest version of GPD is to use the download link above.
 
- *Menu*:&emsp;`Help`→`About…`→`Check for Update`
-
-* **Note**: the auto-update system changed in version 5.4.4, so if you're updating from an
-  earlier version, you'll need to update twice – once to get to 5.4.4, and once to go from
-  there to the latest version.
+> If you have already installed the program, you can update it by running the auto-updater.
+> To access it,
+>
+> *Menu*:&emsp;`Help`→`About…`→`Check for Update`
+>
+>  The auto-update system changed in version 5.4.4, so if you're updating from an
+>  earlier version, you'll need to update twice – once to get to 5.4.4, and once to go from
+>  there to the latest version.
 
 ## Organization of This Wiki
 
