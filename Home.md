@@ -37,6 +37,20 @@ before running the program for the first time).
 
 Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
 
+> **Resolving Windows Issues**
+>
+> The first time you run GPD, you may be presented with a warning dialog saying
+> the application is unrecognized. Click the "More info..." link in the dialog
+> text, and then select the "Run Anyway" button that appears at the bottom.
+>
+> If the text of GPD is uncomfortably small, you may be running on a high DPI
+> display, and will need to enable display scaling. Navigate to the
+> `GPD\jre\bin` folder and right click `java.exe` (or just "java", if Windows is
+> not displaying file extensions). Choose `Properties` then the `Compatibility`
+> tab, and click the `Change high DPI Settings` button near the bottom of the
+> dialog. Select the `Override high DPI Scaling Behavior` checkbox, and select
+> "System" or "System Enhanced".
+
 You'll need to generate license information the first time you run the program. Enter the
 name of the user or institution in the `License Name` field, and then click `Generate
 Key`. The `License Key` field will be filled in, and then click `Validate License` to
