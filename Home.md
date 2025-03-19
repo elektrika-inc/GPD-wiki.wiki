@@ -37,6 +37,11 @@ before running the program for the first time).
 
 Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
 
+You'll need to generate license information the first time you run the program. Enter the
+name of the user or institution in the `License Name` field, and then click `Generate
+Key`. The `License Key` field will be filled in, and then click `Validate License` to
+proceed to the Login window.
+
 ### Update
 
 **Note**: Currently, the auto-update facility isn't working – the best way to ensure you're
