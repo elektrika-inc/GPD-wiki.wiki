@@ -1,1 +1,1 @@
-© 2024 Elektrika, Inc.
+© 2025 Elektrika, Inc.
