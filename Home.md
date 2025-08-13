@@ -37,6 +37,13 @@ before running the program for the first time).
 
 Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
 
+Some enterprise policies may prohibit running custom `.exe`s, in which case you
+can use the Portable ZIP download below. After unpacking the ZIP, double-click
+`Run-GPD.bat` to start the program (which is already licensed and configured to
+use [portable mode](Configuration-and-Deployment#portable-mode)).
+
+Link:  [**Portable ZIP**](https://app.box.com/shared/static/572diqhmdl6d9fivdtstssvjgr15nbxk.zip)
+
 > **Resolving Windows Issues**
 >
 > The first time you run GPD, you may be presented with a warning dialog saying
