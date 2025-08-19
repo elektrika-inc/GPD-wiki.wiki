@@ -25,22 +25,16 @@ For a more thorough overview of GPD's features, see the online [Features page].
 ## Download and Installation
 
 GPD runs on versions of Windows from 7 onwards, including 8, 8.1, 10, and 11, on
-both 32-bit&nbsp;(x86) and 64-bit&nbsp;(x64) processors.
+any computer with an x64-architecture processor.
+
 
 ### Complete Distribution
 
-The software is distributed as a ZIP file. Simply unpack it wherever you prefer, and run
-`GPD.exe` to start the program.
-
-(You may, however, want to review the section on [portable mode](Configuration-and-Deployment#portable-mode)
-before running the program for the first time).
-
-Link:  [**GPD-Distribution-ZIP**](https://app.box.com/shared/static/4vupoturmrtb6xb7n4b8ujemekgjtofb.zip)
-
-Some enterprise policies may prohibit running custom `.exe`s, in which case you
-can use the Portable ZIP download below. After unpacking the ZIP, double-click
-`Run-GPD.bat` to start the program (which is already licensed and configured to
-use [portable mode](Configuration-and-Deployment#portable-mode)).
+The software is distributed as a ZIP file. Simply unpack it wherever you prefer,
+and execute `Run-GPD.bat` to start the program. GPD is by default configured to
+run in portable mode, where all data and preferences are saved in the GPD folder
+itself, but if you have more complex deployment requirements, see the
+[Configuration and Deployment](Configuration-and-Deployment) wiki page.
 
 Link:  [**Portable ZIP**](https://app.box.com/shared/static/572diqhmdl6d9fivdtstssvjgr15nbxk.zip)
 
@@ -58,10 +52,14 @@ Link:  [**Portable ZIP**](https://app.box.com/shared/static/572diqhmdl6d9fiv
 > dialog. Select the `Override high DPI Scaling Behavior` checkbox, and select
 > "System" or "System Enhanced".
 
+<!--
 You'll need to generate license information the first time you run the program. Enter the
 name of the user or institution in the `License Name` field, and then click `Generate
 Key`. The `License Key` field will be filled in, and then click `Validate License` to
 proceed to the Login window.
+-->
+
+<!--
 
 ### Update
 
@@ -76,6 +74,8 @@ running the latest version of GPD is to use the download link above.
 >  The auto-update system changed in version 5.4.4, so if you're updating from an
 >  earlier version, you'll need to update twice – once to get to 5.4.4, and once to go from
 >  there to the latest version.
+
+-->
 
 ## Organization of This Wiki
 
