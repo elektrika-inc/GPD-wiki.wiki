@@ -31,7 +31,7 @@ any computer with an x64-architecture processor.
 ### Complete Distribution
 
 The software is distributed as a ZIP file. Simply unpack it wherever you prefer,
-and execute `Run-GPD.bat` to start the program. GPD is by default configured to
+and execute the `GPD` shortcut to start the program. GPD is by default configured to
 run in portable mode, where all data and preferences are saved in the GPD folder
 itself, but if you have more complex deployment requirements, see the
 [Configuration and Deployment](Configuration-and-Deployment) wiki page.
