@@ -52,30 +52,23 @@ Link:  [**Portable ZIP**](https://app.box.com/shared/static/572diqhmdl6d9fiv
 > dialog. Select the `Override high DPI Scaling Behavior` checkbox, and select
 > "System" or "System Enhanced".
 
-<!--
 You'll need to generate license information the first time you run the program. Enter the
 name of the user or institution in the `License Name` field, and then click `Generate
 Key`. The `License Key` field will be filled in, and then click `Validate License` to
 proceed to the Login window.
--->
-
-<!--
 
 ### Update
 
-**Note**: Currently, the auto-update facility isn't working – the best way to ensure you're
-running the latest version of GPD is to use the download link above.
+To update GPD, extract the download ZIP as above, and copy these files from the
+new GPD folder to your current GPD folder:
 
-> If you have already installed the program, you can update it by running the auto-updater.
-> To access it,
->
-> *Menu*:&emsp;`Help`→`About…`→`Check for Update`
->
->  The auto-update system changed in version 5.4.4, so if you're updating from an
->  earlier version, you'll need to update twice – once to get to 5.4.4, and once to go from
->  there to the latest version.
+```
+lib\gpd.jar
+resources\GPD.ver
+```
 
--->
+When Windows prompts you that the files already exist, select the option to
+replace the existing versions.
 
 ## Organization of This Wiki
 
