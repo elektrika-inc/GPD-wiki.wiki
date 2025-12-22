@@ -242,6 +242,35 @@ with the `DAT`.
 When exporting to PDF, you can use either both the `DAT` and the `GPDT` files to generate
 graphs, or only the `DAT` file. Check this option to add a graph for each `GPDT` file.
 
+##### Limiting the Exported Pre-Treatment Monitoring Data
+
+In GPD version 5.5.48 and higher, there is an [extra
+configuration](Preferences#extra-configuration) property, `pdf-baseline-export`,
+that you can use to limit the amount of pre-treatment graph data that will be
+exported.
+
+```ini
+# If set to a non-zero value 'n', and a treatment has a GPDT monitoring file
+# associated with it, and that GPDT file has a marker whose label is equal to
+# the value of post-treatment-marker-label (or the short label "TREAT" or the
+# default marker preset "Treatment Administered"), then when a PDF is exported,
+# we export only n seconds of monitoring data prior to the position of the
+# label.
+#
+# The intent of this setting is to limit the export of long periods of baseline
+# monitoring.
+
+# This means we will export only 5 seconds of monitoring data pre-treatment:
+pdf-baseline-export-limit = 5
+```
+
+For this to work, you should insert a [Marker](Markers) at the point in the GPDT
+monitoring file where treatment was administered. The marker should be labeled
+one of `Post-Treatment Start`, `Treatment Administered`, or `Treat` (note that
+when using a Thymatron with software version 5.80 or higher, a `Post-Treatment
+Start` marker is inserted automatically, and so activating this setting does not
+entail extra effort per treatment).
+
 #### Show grid in trace graph
 
 If checked, a dot-and-line grid will be shown beneath the graph traces in exported PDF
