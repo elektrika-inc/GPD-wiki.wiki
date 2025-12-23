@@ -69,7 +69,7 @@ generate a report filename like `5927482-20201015172311.pdf`.
 
 Note that this filename template is also by default used when exporting EDF files from
 multiple treatments; however, you can customize the EDF filename template if you wish
-by defining an [extra configuration](Preferences#extra-configuration) property:
+by defining an [extra configuration] property:
 
 ```ini
 # If set and not empty, this will be used as a filename template when exporting EDF files,
@@ -124,7 +124,7 @@ If unchecked, only the graph data for the `DAT` will be attached.
 
 #### Attach CSV treatment summary to PDF
 
-By setting this [extra configuration](Preferences#extra-configuration) property
+By setting this [extra configuration] property
 
 ```ini
 # If set to true, a CSV version of the treatment summary will be attached to generated PDFs
@@ -211,7 +211,7 @@ You can set the size of the graphs in the PDF, as well as add a page break betwe
 summary and graphs.
 
 For more complete customization of graph dimensions in PDF exports, use these
-[extra configuration](Preferences#extra-configuration) properties:
+[extra configuration] properties:
 
 ```ini
 # If set to an integer value, in PDF graphs each channel will be of this height, in points.
@@ -244,32 +244,26 @@ graphs, or only the `DAT` file. Check this option to add a graph for each `GPDT`
 
 ##### Limiting the Exported Pre-Treatment Monitoring Data
 
-In GPD version 5.5.48 and higher, there is an [extra
-configuration](Preferences#extra-configuration) property, `pdf-baseline-export`,
-that you can use to limit the amount of pre-treatment graph data that will be
-exported.
+In GPD version 5.5.48 and higher, there is an [extra configuration] property,
+`pdf-baseline-export-limit`, that you can use to limit the amount of
+pre-treatment graph data that will be exported.
+
+The value of this property, *n*, represents the number of seconds of monitoring
+data you would like to export prior to treatment administration. If it is 0,
+then all monitoring data will be exported as usual.
+
+To identify where treatment was administered, GPD looks for a [marker](Markers)
+with one of these labels: `Post-Treatment Start`, `Treatment Administered`, or
+`Treat`. When using a Thymatron with software version 5.80 or higher, a
+`Post-Treatment Start` marker is inserted automatically after treament is
+administered, so activating this setting does not entail extra effort per
+treatment.
 
 ```ini
-# If set to a non-zero value 'n', and a treatment has a GPDT monitoring file
-# associated with it, and that GPDT file has a marker whose label is equal to
-# the value of post-treatment-marker-label (or the short label "TREAT" or the
-# default marker preset "Treatment Administered"), then when a PDF is exported,
-# we export only n seconds of monitoring data prior to the position of the
-# label.
-#
-# The intent of this setting is to limit the export of long periods of baseline
-# monitoring.
+# Export only 5 seconds of monitoring data pre-treatment:
 
-# This means we will export only 5 seconds of monitoring data pre-treatment:
 pdf-baseline-export-limit = 5
 ```
-
-For this to work, you should insert a [Marker](Markers) at the point in the GPDT
-monitoring file where treatment was administered. The marker should be labeled
-one of `Post-Treatment Start`, `Treatment Administered`, or `Treat` (note that
-when using a Thymatron with software version 5.80 or higher, a `Post-Treatment
-Start` marker is inserted automatically, and so activating this setting does not
-entail extra effort per treatment).
 
 #### Show grid in trace graph
 
@@ -289,3 +283,4 @@ Unicode encoding. Check this box to use `UTF-8` instead of the default encoding.
 
 [variable syntax]: Patient-and-Treatment-Templates#variable-syntax
 [Foxit Reader]: https://www.foxitsoftware.com/pdf-reader/
+[extra configuration]: Preferences#extra-configuration
