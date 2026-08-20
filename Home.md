@@ -70,6 +70,17 @@ resources\GPD.ver
 When Windows prompts you that the files already exist, select the option to
 replace the existing versions.
 
+If you are running an old version of GPD and are receiving an `UnsupportedClassVersionError`
+on startup, follow these additional steps:
+
+1. Copy over these folders from the new GPD download, overwriting old folders if they exist:
+
+   * `jre`
+   * `scripts`
+
+2. Copy `GPD.lnk` (aka the GPD shortcut) into your old folder, and use it to run GPD rather
+   than the old `GPD.exe`.
+
 ## Organization of This Wiki
 
 Rather than documenting the program screen-by-screen, this wiki is organized into
