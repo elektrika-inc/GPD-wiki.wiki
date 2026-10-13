@@ -100,6 +100,11 @@ you will see the new treatment at the top of the Treatment List. Selecting the n
 treatment will show the treatment report, with the same information as the report printed
 by the machine, in the right text pane.
 
+### Timer
+
+You can show/hide a timer with the `t` key. Start/stop the timer with `s`, and
+reset it to 0 with `Shift+t`.
+
 
 ## Reviewing a Treatment Graph
 

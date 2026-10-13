@@ -67,6 +67,9 @@
 <tr><td><code>  Ctrl+W       </code></td><td>  Close window              </td></tr>
 <tr><td><code>  F5           </code></td><td>  Start/Stop Collection     </td></tr>
 <tr><td><code>  Ctrl+Shift+S </code></td><td>  Save Monitoring Data      </td></tr>
-<tr><td><code>  1-9          </code></td><td> Insert respective marker   </td></tr>
+<tr><td><code>  1-9          </code></td><td>  Insert respective marker  </td></tr>
+<tr><td><code>  t            </code></td><td>  Show/Hide Timer           </td></tr>
+<tr><td><code>  s            </code></td><td>  Start/Stop Timer          </td></tr>
+<tr><td><code>  Shift+t      </code></td><td>  Reset Timer to 0          </td></tr>
 </table>
 
